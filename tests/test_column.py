@@ -96,12 +96,24 @@ def test_column_column_filter(apex_parser):
         type: plainText
         columnFilter {
             lovType: none
+            performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
         }
     )
 """)
 
     assert isinstance(c, Column)
     assert c.columnFilter.lovType == 'none'
+    assert c.columnFilter.performanceImpactingOperators == [
+        'contains',
+        'startsWith',
+        'caseInsensitive',
+        'regexp'
+    ]
 
 
 
@@ -262,3 +274,17 @@ def test_column_source(apex_parser):
     assert c.source.type == 'databaseColumn'
     assert c.source.databaseColumn == 'COLUMN1'
     assert c.source.sqlExpression == '```sql\nSELECT * FROM DUAL;\n```'
+
+def test_column_validation(apex_parser):
+    c: Column = apex_parser.parse(
+"""column C (
+        validation {
+            valueRequired: true
+            maxLength: 60
+        }
+    )
+""")
+    
+    assert isinstance(c, Column)
+    assert c.validation.maxLength == 60
+    assert c.validation.valueRequired == True

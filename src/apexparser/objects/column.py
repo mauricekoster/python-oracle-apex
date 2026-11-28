@@ -172,8 +172,10 @@ class ColumnColumnFilter(ApexGroup):
     def lovType(self):
         return self.properties.get('lovType', None)
     
+    @property
+    def performanceImpactingOperators(self):
+        return self.properties.get('performanceImpactingOperators', None)
     
-
     
 class ColumnLink(ApexGroup):
     @property
@@ -203,6 +205,16 @@ class ColumnSecurity(ApexGroup):
     @property
     def escapeSpecialChars(self):
         return self.properties.get('escapeSpecialChars', None)
+
+
+class ColumnValidation(ApexGroup):
+    @property
+    def valueRequired(self):
+        return self.properties.get('valueRequired', None)
+    
+    @property
+    def maxLength(self):
+        return self.properties.get('maxLength', None)
     
     
 class Column(ApexObject):
@@ -279,5 +291,9 @@ class Column(ApexObject):
     def exportPrinting(self) -> ColumnExportPrinting:
         return self.groups.get('exportPrinting', None)
     
-
+    @property
+    def validation(self) -> ColumnValidation:
+        return self.groups.get('validation', None)
+    
+    
     # Child

@@ -87,7 +87,7 @@ def test_page_p00022(apex_parser):
 
 def test_page_p00023(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00023-sales-history-interactive-grid.apx")
-    assert p.name == "Sales by Store by Day"
+    assert p.name == "Sales History Interactive Grid"
 
 def test_page_p00024(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00024-sales-history-generation-log.apx")

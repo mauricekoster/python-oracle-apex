@@ -1057,6 +1057,7 @@ column_group_block            = column_advanced
                                 / column_security
                                 / column_sorting
                                 / column_source
+                                / column_validation
 
 column_advanced                      = indent "advanced" ws "{" line_end column_advanced_property_line* indent "}" line_end
 column_advanced_property_line        = indent column_advanced_property line_end
@@ -1150,6 +1151,10 @@ column_source_property        = "primaryKey" ":" ws boolean
                                 / "sqlExpression" ":" ws code_block
 
 
+column_validation                      = indent "validation" ws "{" line_end column_validation_property_line* indent "}" line_end
+column_validation_property_line        = indent column_validation_property line_end
+column_validation_property             = "valueRequired" ":" ws boolean 
+                                       / "maxLength" ":" ws number
 branch               = indent "branch" (required_ws component_id)? ws "(" line_end branch_body_line* indent ")" line_end
 branch_body_line     = branch_direct_property_line
                        / branch_group_block
