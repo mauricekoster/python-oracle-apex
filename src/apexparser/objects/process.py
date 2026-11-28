@@ -1,5 +1,8 @@
 from . import ApexGroup, ApexObject
 
+class ProcessClear(ApexGroup):
+    pass
+
 
 class ProcessExecution(ApexGroup):
     @property
@@ -146,4 +149,9 @@ class Process(ApexObject):
     @property
     def serverSideCondition(self) -> ProcessServerSideCondition:
         return self.groups.get('serverSideCondition', None)
+
+    @property
+    def clear(self) -> ProcessClear:
+        return self.groups.get('clear', None)
+    
     

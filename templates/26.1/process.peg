@@ -11,6 +11,7 @@ process_direct_property             = "name" ":" ws string_like_value
                                     / "editableRegion" ":" ws reference
 
 process_group_block                 = process_execution
+                                    / process_clear
                                     / process_source
                                     / process_advanced
                                     / process_target
@@ -80,3 +81,10 @@ process_server_side_condition_property             = "whenButtonPressed" ":" ws 
                                                    / "text" ":" ws string_like_value
                                                    / "list" ":" ws array_of_string_like_value
                                                    / "executeCondition" ":" ws ( "forEachRow" / "once" )
+
+process_clear                      = indent "clear" ws "{" line_end process_clear_property_line* indent "}" line_end
+process_clear_property_line        = indent process_clear_property line_end
+process_clear_property             = "type" ":" ws ( "apps" / "session" / "currentPage" / "currentApp" / "items" / "pages" )
+                                   / "applications" ":" ws string_like_value
+                                   / "items" ":" ws string_like_value
+                                   / "pages" ":" ws number

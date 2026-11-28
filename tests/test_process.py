@@ -38,6 +38,19 @@ def test_process_2(apex_parser):
         """)
 
 
+def test_process_clear(apex_parser):
+
+    p = apex_parser.parse(
+"""process clear-page-s-cache (
+        clear {
+            type: pages
+            pages: 30
+        }
+    )
+""")
+    assert isinstance(p, Process)
+    
+
 def test_process_execution(apex_parser):
     p : Process = apex_parser.parse(
         """process clear-page-s-cache (
