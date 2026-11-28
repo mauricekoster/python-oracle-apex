@@ -682,6 +682,7 @@ button_direct_property              = "buttonName" ":" ws string_like_value
 button_group_block                  = button_layout
                                     / button_appearance
                                     / button_behavior
+                                    / button_confirmation
                                     / button_server_side_condition
 
 button_layout                       = indent "layout" ws "{" line_end button_layout_property_line* indent "}" line_end
@@ -739,6 +740,11 @@ button_server_side_condition_property             = "type" ":" ws string_like_va
                                                   / "pages" ":" ws array_of_number
                                                   / "text" ":" ws string_like_value
                                                   / "list" ":" ws array_of_string_like_value
+
+button_confirmation                      = indent "confirmation" ws "{" line_end button_confirmation_property_line* indent "}" line_end
+button_confirmation_property_line        = indent button_confirmation_property line_end
+button_confirmation_property             = "message" ":" ws code_block 
+                                         / "style" ":" ws ( "information" / "warning" / "danger" / "success" ) 
 process                             = indent "process" (required_ws component_id)? ws "(" line_end process_body_line* indent ")" line_end
 process_body_line                   = process_direct_property_line
                                     / process_group_block

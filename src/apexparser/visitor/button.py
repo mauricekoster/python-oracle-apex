@@ -110,7 +110,7 @@ class ButtonVisitor:
     def visit_button_behavior_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'target' | 'targetUrl' | 'executeValidations':
+            case 'target' | 'targetUrl' | 'executeValidations' | 'requiresConfirmation':
                 return (v[0].text, v[3])
             case 'databaseAction' | 'action':
                 return (v[0].text, v[3][0].text)
@@ -139,5 +139,28 @@ class ButtonVisitor:
                 return (v[0].text, v[3])
             #case '':
             #    return (v[0].text, v[3][0].text)
+            case _: # pragma: no cover
+                raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")
+
+    def visit_button_confirmation(self, node, visited_children):
+        parts = visited_children[5]
+        d = {}
+        for item in parts:
+            if type(item) is tuple:
+                d[item[0]] = item[1]
+            else: # pragma: no cover
+                raise RuleNotImplemented()
+        return ('confirmation', ButtonConfirmation(d))
+    
+    def visit_button_confirmation_property_line(self, node, visited_children):
+        return visited_children[1]
+    
+    def visit_button_confirmation_property(self, node, visited_children):
+        v = visited_children[0]
+        match v[0].text:
+            case 'message':
+                return (v[0].text, v[3])
+            case 'style':
+                return (v[0].text, v[3][0].text)
             case _: # pragma: no cover
                 raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")

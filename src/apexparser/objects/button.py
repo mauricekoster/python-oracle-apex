@@ -42,6 +42,11 @@ class ButtonBehavior(ApexGroup):
     @property
     def executeValidations(self):
         return self.properties.get('executeValidations', None)
+
+    @property
+    def requiresConfirmation(self):
+        return self.properties.get('requiresConfirmation', None)
+    
     
     
 class ButtonServerSideCondition(ApexGroup):
@@ -54,6 +59,16 @@ class ButtonServerSideCondition(ApexGroup):
         return self.properties.get('item', None)
     
 
+class ButtonConfirmation(ApexGroup):
+    @property
+    def message(self):
+        return self.properties.get('message', None)
+    
+    @property
+    def style(self):
+        return self.properties.get('style', None)
+    
+    
 class Button(ApexObject):
     def __init__(self, component_id=None, initial_data={}):
         super().__init__(component_id, initial_data)
@@ -81,5 +96,9 @@ class Button(ApexObject):
     @property
     def serverSideCondition(self) -> ButtonServerSideCondition:
         return self.groups.get('serverSideCondition', None)
+    
+    @property
+    def confirmation(self) -> ButtonConfirmation:
+        return self.groups.get('confirmation', None)
     
     

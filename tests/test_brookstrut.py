@@ -99,7 +99,7 @@ def test_page_p00025(apex_parser):
 
 def test_page_p00026(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00026-remove-transaction-history.apx")
-    assert p.name == "Sales by Store by Day"
+    assert p.name == "Remove Transaction History"
 
 def test_page_p00027(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00027-product-availability.apx")

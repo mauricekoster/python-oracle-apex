@@ -18,6 +18,7 @@ def test_button_behavior(apex_parser):
         databaseAction: insert
         targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
         executeValidations: false
+        requiresConfirmation: true
         target: {
             page: 1
             clearCache: [ 
@@ -38,6 +39,23 @@ def test_button_behavior(apex_parser):
     assert b.behavior.target['page'] == 1
     assert b.behavior.targetUrl == "javascript:apex.confirm(htmldb_delete_message,'DELETE');"
     assert b.behavior.executeValidations == False
+    assert b.behavior.requiresConfirmation == True
+
+
+def test_button_confirmation(apex_parser):
+    b: Button = apex_parser.parse(
+"""button A (
+        confirmation {
+            message: Please confirm you wish to remove all existing transaction history
+            style: information
+        }
+    )
+""")
+
+    assert isinstance(b, Button)
+    assert b.confirmation.message == 'Please confirm you wish to remove all existing transaction history'
+    assert b.confirmation.style == 'information'
+
 
 def test_button_server_side_condition(apex_parser):
     b: Button = apex_parser.parse(
