@@ -8,6 +8,7 @@ component                           = page_item blank_lines
                                     / facet blank_lines
                                     / column blank_lines
                                     / filter blank_lines
+                                    / control_break blank_lines
                                     / saved_report blank_lines
                                     / display_column blank_lines
                                     / aggregate blank_lines
@@ -1412,6 +1413,7 @@ saved_report_group_block              = saved_report_description
 saved_report_child_component          = aggregate
                                         / display_column
                                         / sort
+                                        / control_break
 
 
 saved_report_description                      = indent "description" ws "{" line_end saved_report_description_property_line* indent "}" line_end
@@ -1537,6 +1539,30 @@ filter_source_property_line        = indent filter_source_property line_end
 filter_source_property             = "databaseColumn" ":" ws string_like_value 
                                      / "dbColumns" ":" ws string_like_value 
                                      / "dataType" ":" ws ( "varchar2" / "number" / "date" / "timestamp" / "timestampWithTimeZone" / "timestampWithLocalTimeZone" / "intervalYearToMonth" / "intervalDayToSecond" / "clob" / "blob" / "boolean" / "rowid" / "bfile" / "sdoGeometry" ) 
+control_break               = indent "controlBreak" (required_ws component_id)? ws "(" line_end control_break_body_line* indent ")" line_end
+control_break_body_line     = control_break_direct_property_line
+                       / control_break_group_block
+                       / blank_lines
+
+control_break_direct_property_line     = indent control_break_direct_property line_end 
+control_break_direct_property          = "column" ":" ws string_like_value
+
+control_break_group_block              = control_break_advanced
+                                       / control_break_layout
+                                       / control_break_sort
+
+control_break_layout                      = indent "layout" ws "{" line_end control_break_layout_property_line* indent "}" line_end
+control_break_layout_property_line        = indent control_break_layout_property line_end
+control_break_layout_property             = "sequence" ":" ws number
+
+control_break_advanced                      = indent "advanced" ws "{" line_end control_break_advanced_property_line* indent "}" line_end
+control_break_advanced_property_line        = indent control_break_advanced_property line_end
+control_break_advanced_property             = "enabled" ":" ws boolean 
+
+control_break_sort                      = indent "sort" ws "{" line_end control_break_sort_property_line* indent "}" line_end
+control_break_sort_property_line        = indent control_break_sort_property line_end
+control_break_sort_property             = "direction" ":" ws ( "asc" / "desc" ) 
+                                        / "nulls" ":" ws ( "first" / "last" ) 
 
 reference                       = "@" reference_character*
 variable                        = "&" reference_character "."

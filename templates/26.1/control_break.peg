@@ -1,0 +1,24 @@
+control_break               = indent "controlBreak" (required_ws component_id)? ws "(" line_end control_break_body_line* indent ")" line_end
+control_break_body_line     = control_break_direct_property_line
+                       / control_break_group_block
+                       / blank_lines
+
+control_break_direct_property_line     = indent control_break_direct_property line_end 
+control_break_direct_property          = "column" ":" ws string_like_value
+
+control_break_group_block              = control_break_advanced
+                                       / control_break_layout
+                                       / control_break_sort
+
+control_break_layout                      = indent "layout" ws "{" line_end control_break_layout_property_line* indent "}" line_end
+control_break_layout_property_line        = indent control_break_layout_property line_end
+control_break_layout_property             = "sequence" ":" ws number
+
+control_break_advanced                      = indent "advanced" ws "{" line_end control_break_advanced_property_line* indent "}" line_end
+control_break_advanced_property_line        = indent control_break_advanced_property line_end
+control_break_advanced_property             = "enabled" ":" ws boolean 
+
+control_break_sort                      = indent "sort" ws "{" line_end control_break_sort_property_line* indent "}" line_end
+control_break_sort_property_line        = indent control_break_sort_property line_end
+control_break_sort_property             = "direction" ":" ws ( "asc" / "desc" ) 
+                                        / "nulls" ":" ws ( "first" / "last" ) 

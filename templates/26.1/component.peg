@@ -8,6 +8,7 @@ component                           = page_item blank_lines
                                     / facet blank_lines
                                     / column blank_lines
                                     / filter blank_lines
+                                    / control_break blank_lines
                                     / saved_report blank_lines
                                     / display_column blank_lines
                                     / aggregate blank_lines

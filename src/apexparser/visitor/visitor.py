@@ -20,6 +20,7 @@ from .aggregate import AggregateVisitor
 from .sort import SortVisitor
 from .saved_report import SavedReportVisitor
 from .filter import FilterVisitor
+from .control_break import ControlBreakVisitor
 
 from . import RuleNotImplemented
 
@@ -43,7 +44,8 @@ class ApxNodeVisitor(NodeVisitor,
                      AggregateVisitor,
                      SortVisitor,
                      SavedReportVisitor,
-                     FilterVisitor
+                     FilterVisitor,
+                     ControlBreakVisitor
                      ):
 
     def visit_component(self, node, visited_children):

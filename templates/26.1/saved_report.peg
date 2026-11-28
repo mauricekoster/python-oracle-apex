@@ -17,6 +17,7 @@ saved_report_group_block              = saved_report_description
 saved_report_child_component          = aggregate
                                         / display_column
                                         / sort
+                                        / control_break
 
 
 saved_report_description                      = indent "description" ws "{" line_end saved_report_description_property_line* indent "}" line_end

@@ -19,5 +19,6 @@
 {% include "sort.peg" %}
 {% include "display_column.peg" %}
 {% include "filter.peg" %}
+{% include "control_break.peg" %}
 
 {% include "base.peg" %}

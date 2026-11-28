@@ -22,3 +22,4 @@ from .axis import *
 from .menu import *
 from .region import *
 from .page import *
+from .control_break import *
