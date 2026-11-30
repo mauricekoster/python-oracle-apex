@@ -483,6 +483,10 @@ def test_region_settings(apex_parser):
                 clearCache: 18
                 action: resetPagination
             }
+            administrationPageLink: {
+                page: SETTINGS
+                action: resetPagination
+            }
         }
     )
 """)

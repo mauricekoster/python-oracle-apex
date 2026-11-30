@@ -154,9 +154,12 @@ class PageConfig(ApexGroup):
     @property
     def buildOption(self):
         return self.properties.get('buildOption', None)
-    
-    
 
+class PageComments(ApexGroup):
+    @property
+    def comments(self):
+        return self.properties.get('comments', None)
+    
 
 class Page(ApexObject):
     def __init__(self, component_id=None, initial_data={}):
@@ -220,6 +223,11 @@ class Page(ApexObject):
     @property
     def config(self) -> PageConfig:
         return self.groups.get('config', None)
+    
+    @property
+    def comments(self) -> PageComments:
+        return self.groups.get('comments', None)
+    
     
 
     # Children

@@ -34,6 +34,7 @@ page_direct_property                = "page" ":" ws number
 
 page_group_block                    = page_appearance
                                     / page_advanced
+                                    / page_comments
                                     / page_config
                                     / page_css
                                     / page_dialog
@@ -111,6 +112,10 @@ page_config                      = indent "config" ws "{" line_end page_config_p
 page_config_property_line        = indent page_config_property line_end
 page_config_property             = "buildOption" ":" ws reference
 
+
+page_comments                      = indent "comments" ws "{" line_end page_comments_property_line* indent "}" line_end
+page_comments_property_line        = indent page_comments_property line_end
+page_comments_property             = "comments" ":" ws code_block
 
 page_child_component                = region
                                     / page_item
@@ -288,6 +293,8 @@ region_settings_property            = "timeAxisType" ":" ws ( "auto" / "disabled
                                     / "export" ":" ws ( "csv" / "html" )
                                     / "supplementalInfo" ":" ws code_block
                                     / "viewEditLink" ":" ws value
+                                    # plugin/acl warning
+                                    / "administrationPageLink" ":" ws value
 
 region_plugin_avatar                = indent "plugin-avatar" ws "{" line_end region_plugin_avatar_property_line* indent "}" line_end
 region_plugin_avatar_property_line  = indent region_plugin_avatar_property line_end
@@ -604,7 +611,7 @@ page_item_lov_property_line         = indent page_item_lov_property line_end
 page_item_lov_property              = "type" ":" ws ( "sharedComponent" / "sqlQuery" / "staticValues" / "functionBody" )
                                     / "lov" ":" ws reference
                                     / "sqlQuery" ":" ws code_block
-                                    / "staticValues" ":" ws multiline_string
+                                    / "staticValues" ":" ws code_block
                                     / "language" ":" ws ( "plsql" / "javaScript-mle" )
                                     / "plsqlFunctionBody" ":" ws code_block
                                     / "javaScriptFunctionBody" ":" ws code_block
@@ -685,14 +692,15 @@ button_direct_property_line         = indent button_direct_property line_end
 button_direct_property              = "buttonName" ":" ws string_like_value
                                     / "label" ":" ws string_like_value
 
-button_group_block                  = button_layout
-                                    / button_appearance
+button_group_block                  = button_appearance
                                     / button_behavior
                                     / button_confirmation
+                                    / button_layout
+                                    / button_security
                                     / button_server_side_condition
 
 button_layout                       = indent "layout" ws "{" line_end button_layout_property_line* indent "}" line_end
-button_layout_property_line         = indent page_item_layout_property line_end
+button_layout_property_line         = indent button_layout_property line_end
 button_layout_property              = "sequence" ":" ws number
                                     / "region" ":" ws reference
                                     / "slot" ":" ws string_like_value
@@ -703,7 +711,7 @@ button_layout_property              = "sequence" ":" ws number
                                     / "newColumn" ":" ws boolean
                                     / "columnSpan" ":" ws string_like_value
                                     / "rowSpan" ":" ws number
-                                    / "columnCssClasses" ":" ws array_of_string_like_value
+                                    / "columnCssClasses" ":" ws one_or_more_string_like_values
                                     / "columnAttributes" ":" ws array_of_string_like_value
                                     / "horizontalAlignment" ":" ws ( "left" / "right" )
                                     / "alignment" ":" ws ( "center" / "centerBottom" / "centerCenter" / "centerTop" / "left" / "leftBottom" / "leftCenter" / "leftTop" / "right" / "rightBottom" / "rightCenter" / "rightTop" )
@@ -751,6 +759,10 @@ button_confirmation                      = indent "confirmation" ws "{" line_end
 button_confirmation_property_line        = indent button_confirmation_property line_end
 button_confirmation_property             = "message" ":" ws code_block 
                                          / "style" ":" ws ( "information" / "warning" / "danger" / "success" ) 
+
+button_security                      = indent "security" ws "{" line_end button_security_property_line* indent "}" line_end
+button_security_property_line        = indent button_security_property line_end
+button_security_property             = "authorizationScheme" ":" ws reference
 process                             = indent "process" (required_ws component_id)? ws "(" line_end process_body_line* indent ")" line_end
 process_body_line                   = process_direct_property_line
                                     / process_group_block

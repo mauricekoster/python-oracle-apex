@@ -202,7 +202,7 @@ class RegionVisitor:
         match v[0].text:
             case 'title' | 'description' | 'miscellaneous' | \
                     'displayAvatar' | 'displayBadge' | 'overline' |\
-                    'compactNosThreshold' | 'currentFacetsSelector' | 'displayChartForTopNValues' | 'supplementalInfo' | 'viewEditLink':
+                    'compactNosThreshold' | 'currentFacetsSelector' | 'displayChartForTopNValues' | 'supplementalInfo' | 'viewEditLink' | 'administrationPageLink':
                 return (v[0].text, v[3])
             case 'displayColumn' | 'startDateColumn' | 'additionalCalendarViews' | 'maxEventsDay':
                 return (v[0].text, v[3])

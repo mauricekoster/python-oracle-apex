@@ -67,6 +67,13 @@ class ButtonConfirmation(ApexGroup):
     @property
     def style(self):
         return self.properties.get('style', None)
+
+
+class ButtonSecurity(ApexGroup):
+    @property
+    def authorizationScheme(self):
+        return self.properties.get('authorizationScheme', None)
+    
     
     
 class Button(ApexObject):
@@ -101,4 +108,7 @@ class Button(ApexObject):
     def confirmation(self) -> ButtonConfirmation:
         return self.groups.get('confirmation', None)
     
+    @property
+    def security(self) -> ButtonSecurity:
+        return self.groups.get('security', None)
     

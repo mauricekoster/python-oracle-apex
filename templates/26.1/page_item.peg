@@ -106,7 +106,7 @@ page_item_lov_property_line         = indent page_item_lov_property line_end
 page_item_lov_property              = "type" ":" ws ( "sharedComponent" / "sqlQuery" / "staticValues" / "functionBody" )
                                     / "lov" ":" ws reference
                                     / "sqlQuery" ":" ws code_block
-                                    / "staticValues" ":" ws multiline_string
+                                    / "staticValues" ":" ws code_block
                                     / "language" ":" ws ( "plsql" / "javaScript-mle" )
                                     / "plsqlFunctionBody" ":" ws code_block
                                     / "javaScriptFunctionBody" ":" ws code_block

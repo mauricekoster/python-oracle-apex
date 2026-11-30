@@ -13,6 +13,7 @@ page_direct_property                = "page" ":" ws number
 
 page_group_block                    = page_appearance
                                     / page_advanced
+                                    / page_comments
                                     / page_config
                                     / page_css
                                     / page_dialog
@@ -90,6 +91,10 @@ page_config                      = indent "config" ws "{" line_end page_config_p
 page_config_property_line        = indent page_config_property line_end
 page_config_property             = "buildOption" ":" ws reference
 
+
+page_comments                      = indent "comments" ws "{" line_end page_comments_property_line* indent "}" line_end
+page_comments_property_line        = indent page_comments_property line_end
+page_comments_property             = "comments" ":" ws code_block
 
 page_child_component                = region
                                     / page_item

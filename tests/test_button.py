@@ -57,6 +57,38 @@ def test_button_confirmation(apex_parser):
     assert b.confirmation.style == 'information'
 
 
+
+def test_button_layout(apex_parser):
+    b: Button = apex_parser.parse(
+"""button A (
+        layout {
+            sequence: 60
+            region: @contrib-filters
+            slot: regionBody
+            columnCssClasses: xtCenter
+        }
+    )
+""")
+
+    assert isinstance(b, Button)
+    assert b.layout.sequence == 60
+
+
+
+def test_button_security(apex_parser):
+    b: Button = apex_parser.parse(
+"""button A (
+        security {
+            authorizationScheme: @contribution-rights
+        }
+    )
+""")
+
+    assert isinstance(b, Button)
+    assert b.security.authorizationScheme == '@contribution-rights'
+
+        
+
 def test_button_server_side_condition(apex_parser):
     b: Button = apex_parser.parse(
 """button A (

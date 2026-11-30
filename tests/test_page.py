@@ -54,6 +54,21 @@ def test_page_appearance(apex_parser):
     assert p.appearance.mediaType == 'image'
 
 
+def test_page_comments(apex_parser):
+    p : Page = apex_parser.parse(
+    """page A (
+        name: Hallo
+
+        comments {
+            comments: <link rel="stylesheet" href="#IMAGE_PREFIX#themes/oracle/pdbss/css/oow.css">
+        }
+    )
+""")
+    assert isinstance(p, Page)
+    assert p.name == "Hallo"
+    assert p.comments.comments == '<link rel="stylesheet" href="#IMAGE_PREFIX#themes/oracle/pdbss/css/oow.css">'
+
+
 def test_page_config(apex_parser):
     p : Page = apex_parser.parse(
     """page A (
