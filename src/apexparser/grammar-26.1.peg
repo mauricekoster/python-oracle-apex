@@ -528,13 +528,17 @@ page_item_settings_property_line    = indent page_item_settings_property line_en
 page_item_settings_property         = "trimSpaces" ":" ws ( "none" / "something-else" )
                                     / "showControls" ":" ws string_like_value
                                     / "valueProtected" ":" ws boolean
-                                    # NumberField
+                                    # type: NumberField
                                     / "minValue" ":" ws number
                                     / "maxValue" ":" ws number
                                     / "numberAlignment" ":" ws ( "start" / "center" / "end" )
                                     / "virtualKeyboard" ":" ws ( "decimal" / "numeric" / "text" )
-                                    # selectList
+                                    # type: selectList
                                     / "pageActionOnSelection" ":" ws ( "redirectSetValue" / "redirectToPage" / "submitPage" / "none" / "redirectToUrl" )
+                                    / "executeValidations" ":" ws boolean
+                                    # type: radioGroup
+                                    / "noOfCols" ":" ws number
+                                    / "pageActionOnSelection" ":" ws ( "none" / "redirectSetValue" / "submitPage" )
                                     / "executeValidations" ":" ws boolean
 
 page_item_layout                    = indent "layout" ws "{" line_end page_item_layout_property_line* indent "}" line_end
@@ -987,6 +991,8 @@ action_settings_property             = "type" ":" ws ( "sqlQuery" / "something-e
                                        / "sqlQuery" ":" ws code_block
                                        / "plsqlCode" ":" ws code_block
                                        / "itemsToSubmit" ":" ws one_or_more_string_like_values
+                                       # action: executeJsCode
+                                       / "jsCode" ":" ws code_block
 facet                       = indent "facet" (required_ws component_id)? ws "(" line_end facet_body_line* indent ")" line_end
 facet_body_line             = facet_direct_property_line
                             / facet_group_block

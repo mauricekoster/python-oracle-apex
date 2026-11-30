@@ -149,7 +149,7 @@ class RegionVisitor:
     def visit_region_source_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'list' | 'breadcrumb' | 'filteredRegion' | 'type' | 'sqlQuery' | 'plsqlFunctionBody' | 'htmlCode':
+            case 'list' | 'breadcrumb' | 'filteredRegion' | 'type' | 'sqlQuery' | 'plsqlFunctionBody' | 'htmlCode' | 'plsqlCode':
                 return (v[0].text, v[3])
             case 'location':
                 return (v[0].text, v[3][0].text)

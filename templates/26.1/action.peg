@@ -71,3 +71,5 @@ action_settings_property             = "type" ":" ws ( "sqlQuery" / "something-e
                                        / "sqlQuery" ":" ws code_block
                                        / "plsqlCode" ":" ws code_block
                                        / "itemsToSubmit" ":" ws one_or_more_string_like_values
+                                       # action: executeJsCode
+                                       / "jsCode" ":" ws code_block

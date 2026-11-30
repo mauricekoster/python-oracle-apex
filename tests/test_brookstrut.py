@@ -115,7 +115,7 @@ def test_page_p00029(apex_parser):
 
 def test_page_p00030(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00030-transaction.apx")
-    assert p.name == "Sales by Store by Day"
+    assert p.name == "Transaction"
 
 def test_page_p00101(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00101-login.apx")

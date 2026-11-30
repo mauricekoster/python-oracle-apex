@@ -109,7 +109,7 @@ class DynamicActionVisitor:
     def visit_dynamic_action_client_side_condition_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'event' | 'javaScriptExpression':
+            case 'event' | 'javaScriptExpression' | 'item' :
                 return (v[0].text, v[3])
             case 'type':
                 return (v[0].text, v[3][0].text)
