@@ -6,8 +6,9 @@ branch_body_line     = branch_direct_property_line
 branch_direct_property_line     = indent branch_direct_property line_end 
 branch_direct_property          = "name" ":" ws string_like_value
 
-branch_group_block              = branch_execution
-                                  / branch_behavior
+branch_group_block              = branch_behavior
+                                / branch_execution
+                                / branch_server_side_condition
 
 branch_execution                      = indent "execution" ws "{" line_end branch_execution_property_line* indent "}" line_end
 branch_execution_property_line        = indent branch_execution_property line_end
@@ -27,3 +28,23 @@ branch_behavior_property             = "type" ":" ws ( "pageOrUrl" / "urlIdentif
                                        / "plsqlFunctionBody" ":" ws code_block
                                        / "javaScriptFunctionBody" ":" ws code_block
                                        / "plsqlCode" ":" ws code_block
+
+branch_server_side_condition                      = indent "serverSideCondition" ws "{" line_end branch_server_side_condition_property_line* indent "}" line_end
+branch_server_side_condition_property_line        = indent branch_server_side_condition_property line_end
+branch_server_side_condition_property             = "whenButtonPressed" ":" ws reference 
+                                                  / "type" ":" ws string_like_value 
+                                                  / "sqlQuery" ":" ws code_block 
+                                                  / "language" ":" ws ( "sql" / "plsql" / "javaScript-mle" ) 
+                                                  / "sqlExpression" ":" ws code_block 
+                                                  / "plsqlExpression" ":" ws code_block 
+                                                  / "javaScriptExpression" ":" ws code_block 
+                                                  / "plsqlFunctionBody" ":" ws code_block 
+                                                  / "javaScriptFunctionBody" ":" ws code_block 
+                                                  / "value" ":" ws string_like_value 
+                                                  / "item" ":" ws string_like_value 
+                                                  / "preference" ":" ws string_like_value 
+                                                  / "page" ":" ws number 
+                                                  / "pages" ":" ws array_of_number 
+                                                  / "text" ":" ws string_like_value 
+                                                  / "list" ":" ws array_of_string_like_value 
+                                       
