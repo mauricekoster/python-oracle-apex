@@ -147,6 +147,25 @@ def test_column_export_printing(apex_parser):
     assert c.exportPrinting.printWidth == '100%'
 
 
+def test_column_gen_ai(apex_parser):
+    c: Column = apex_parser.parse(
+"""column A (
+        type: plainText
+        genAI {
+            columnContext: The product name
+            referenceDataType: sqlQuery
+            sqlQuery: select item_name d, item_name r from "#OWNER#"."OOW_DEMO_ITEMS"
+        }
+    )
+""")
+
+    assert isinstance(c, Column)
+    assert c.genAI.columnContext == 'The product name'
+    assert c.genAI.referenceDataType == 'sqlQuery'
+    assert c.genAI.sqlQuery == 'select item_name d, item_name r from "#OWNER#"."OOW_DEMO_ITEMS"'
+
+
+
 def test_column_heading(apex_parser):
     c: Column = apex_parser.parse(
 """column A (

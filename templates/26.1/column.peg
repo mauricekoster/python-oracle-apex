@@ -19,6 +19,7 @@ column_group_block            = column_advanced
                                 / column_column_filter
                                 / column_column_formatting
                                 / column_export_printing
+                                / column_gen_ai
                                 / column_heading
                                 / column_layout
                                 / column_link
@@ -123,3 +124,12 @@ column_validation                      = indent "validation" ws "{" line_end col
 column_validation_property_line        = indent column_validation_property line_end
 column_validation_property             = "valueRequired" ":" ws boolean 
                                        / "maxLength" ":" ws number
+
+column_gen_ai                      = indent "genAI" ws "{" line_end column_gen_ai_property_line* indent "}" line_end
+column_gen_ai_property_line        = indent column_gen_ai_property line_end
+column_gen_ai_property             = "columnContext" ":" ws code_block 
+                                   / "referenceDataType" ":" ws ( "sharedComponent" / "sqlQuery" / "staticValues" ) 
+                                   / "lov" ":" ws reference 
+                                   / "sqlQuery" ":" ws code_block 
+                                   / "staticValues" ":" ws code_block 
+                                       

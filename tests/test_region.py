@@ -472,6 +472,17 @@ def test_region_settings(apex_parser):
             ]
             maxEventsDay: 50
             export: csv
+            supplementalInfo: 
+                ```html
+                ```
+            viewEditLink: {
+                page: 18
+                items: {
+                    P18_ID: &PRODUCT_ID.
+                }
+                clearCache: 18
+                action: resetPagination
+            }
         }
     )
 """)
@@ -506,6 +517,8 @@ def test_region_settings(apex_parser):
     assert r.settings.additionalCalendarViews == ['list', 'navigation']
     assert r.settings.maxEventsDay == 50
     assert r.settings.export == 'csv'
+    assert r.settings.supplementalInfo == '```html\n```'
+    assert r.settings.viewEditLink['action'] == 'resetPagination'
 
 
 def test_region_source(apex_parser):

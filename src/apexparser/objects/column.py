@@ -216,6 +216,20 @@ class ColumnValidation(ApexGroup):
     def maxLength(self):
         return self.properties.get('maxLength', None)
     
+
+class ColumnGenAI(ApexGroup):
+    @property
+    def columnContext(self):
+        return self.properties.get('columnContext', None)
+    
+    @property
+    def referenceDataType(self):
+        return self.properties.get('referenceDataType', None)
+    
+    @property
+    def sqlQuery(self):
+        return self.properties.get('sqlQuery', None)
+    
     
 class Column(ApexObject):
     
@@ -295,5 +309,10 @@ class Column(ApexObject):
     def validation(self) -> ColumnValidation:
         return self.groups.get('validation', None)
     
+    @property
+    def genAI(self) -> ColumnGenAI:
+        return self.groups.get('genAI', None)
     
+    
+
     # Child

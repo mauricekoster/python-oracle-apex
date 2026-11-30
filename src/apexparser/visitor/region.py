@@ -202,7 +202,7 @@ class RegionVisitor:
         match v[0].text:
             case 'title' | 'description' | 'miscellaneous' | \
                     'displayAvatar' | 'displayBadge' | 'overline' |\
-                    'compactNosThreshold' | 'currentFacetsSelector' | 'displayChartForTopNValues':
+                    'compactNosThreshold' | 'currentFacetsSelector' | 'displayChartForTopNValues' | 'supplementalInfo' | 'viewEditLink':
                 return (v[0].text, v[3])
             case 'displayColumn' | 'startDateColumn' | 'additionalCalendarViews' | 'maxEventsDay':
                 return (v[0].text, v[3])
@@ -554,7 +554,7 @@ class RegionVisitor:
     def visit_region_gen_ai_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'naturalLanguageSupport':
+            case 'naturalLanguageSupport' | 'reportContext':
                 return (v[0].text, v[3])
             #case '':
             #    return (v[0].text, v[3][0].text)

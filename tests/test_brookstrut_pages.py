@@ -162,6 +162,35 @@ def test_page_p00040(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00040-reset-sample-data.apx")
     assert p.name == "Reset Sample Data"
 
+def test_page_p00041(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00041-load-data.apx")
+    assert p.name == "Load Data"
+
+def test_page_p00042(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00042-sales-history-calendar.apx")
+    assert p.name == "Sales History Calendar"
+
+def test_page_p00043(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00043-recent-sales.apx")
+    assert p.name == "Recent Sales"
+
+def test_page_p00045(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00045-sales-history-smart-search-w-menu-actions.apx")
+    assert p.name == "Sales History Smart Search w Menu Actions"
+
+def test_page_p00046(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00046-sales-history-cards.apx")
+    assert p.name == "Sales History Cards"
+
+def test_page_p00050(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00050-sales-history-classic1.apx")
+    assert p.name == "Sales History Classic"
+
+def test_page_p00051(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00051-sales-history-classic-ir.apx")
+    assert p.name == "Sales History Interactive Report"
+
+
 def test_page_p00101(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00101-login.apx")
     assert p.name == "Login"

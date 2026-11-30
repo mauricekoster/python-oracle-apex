@@ -259,6 +259,15 @@ class RegionSettings(ApexGroup):
     @property
     def export(self):
         return self.properties.get('export', None)
+
+    @property
+    def supplementalInfo(self):
+        return self.properties.get('supplementalInfo', None)
+    
+    @property
+    def viewEditLink(self):
+        return self.properties.get('viewEditLink', None)
+    
     
     
 class RegionPluginAvatar(ApexGroup):

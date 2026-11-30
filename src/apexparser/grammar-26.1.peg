@@ -286,6 +286,8 @@ region_settings_property            = "timeAxisType" ":" ws ( "auto" / "disabled
                                     / "additionalCalendarViews" ":" ws array_of_string_like_value
                                     / "maxEventsDay" ":" ws number
                                     / "export" ":" ws ( "csv" / "html" )
+                                    / "supplementalInfo" ":" ws code_block
+                                    / "viewEditLink" ":" ws value
 
 region_plugin_avatar                = indent "plugin-avatar" ws "{" line_end region_plugin_avatar_property_line* indent "}" line_end
 region_plugin_avatar_property_line  = indent region_plugin_avatar_property line_end
@@ -1072,6 +1074,7 @@ column_group_block            = column_advanced
                                 / column_column_filter
                                 / column_column_formatting
                                 / column_export_printing
+                                / column_gen_ai
                                 / column_heading
                                 / column_layout
                                 / column_link
@@ -1176,6 +1179,15 @@ column_validation                      = indent "validation" ws "{" line_end col
 column_validation_property_line        = indent column_validation_property line_end
 column_validation_property             = "valueRequired" ":" ws boolean 
                                        / "maxLength" ":" ws number
+
+column_gen_ai                      = indent "genAI" ws "{" line_end column_gen_ai_property_line* indent "}" line_end
+column_gen_ai_property_line        = indent column_gen_ai_property line_end
+column_gen_ai_property             = "columnContext" ":" ws code_block 
+                                   / "referenceDataType" ":" ws ( "sharedComponent" / "sqlQuery" / "staticValues" ) 
+                                   / "lov" ":" ws reference 
+                                   / "sqlQuery" ":" ws code_block 
+                                   / "staticValues" ":" ws code_block 
+                                       
 branch               = indent "branch" (required_ws component_id)? ws "(" line_end branch_body_line* indent ")" line_end
 branch_body_line     = branch_direct_property_line
                        / branch_group_block
