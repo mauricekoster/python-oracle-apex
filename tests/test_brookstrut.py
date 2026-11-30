@@ -117,6 +117,51 @@ def test_page_p00030(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00030-transaction.apx")
     assert p.name == "Transaction"
 
+
+def test_page_p00031(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00031-transactions-generated.apx")
+    assert p.name == "100 Transactions Generated"
+
+
+def test_page_p00032(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00032-table-counts.apx")
+    assert p.name == "Table Counts"
+
+
+def test_page_p00033(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00033-transaction-log.apx")
+    assert p.name == "Transaction Log"
+
+
+def test_page_p00034(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00034-transaction-summary-by-minute.apx")
+    assert p.name == "Transaction Summary by Minute"
+
+
+def test_page_p00035(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00035-transaction-summary-by-hour.apx")
+    assert p.name == "Transaction Summary by Hour"
+
+
+def test_page_p00036(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00036-transaction-detail.apx")
+    assert p.name == "Transaction Detail"
+
+
+def test_page_p00038(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00038-sales-history-content-row-with-menu.apx")
+    assert p.name == "Sales History Content Row with Menu"
+
+
+def test_page_p00039(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00039-page-views.apx")
+    assert p.name == "Page Views"
+
+
+def test_page_p00040(apex_parser):
+    p = apex_parser.parse_file("examples/brookstrut/pages/p00040-reset-sample-data.apx")
+    assert p.name == "Reset Sample Data"
+
 def test_page_p00101(apex_parser):
     p = apex_parser.parse_file("examples/brookstrut/pages/p00101-login.apx")
     assert p.name == "Login"

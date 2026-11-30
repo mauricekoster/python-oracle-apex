@@ -11,7 +11,7 @@ class MenuVisitor:
         else:
             component_id = None
 
-        obj = Menu(component_id, variant='menu')
+        obj = Menu(component_id)
         for item in body_parts:
             if type(item) is tuple:
                 if type(item[1]) is dict:
@@ -88,4 +88,24 @@ class MenuVisitor:
                 return (v[0].text, v[3][0].text)
             case _: # pragma: no cover
                 raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")
+
+    def visit_menu_appearance(self, node, visited_children):
+        parts = visited_children[5]
+        d = {}
+        for item in parts:
+            if type(item) is tuple:
+                d[item[0]] = item[1]
+            else: # pragma: no cover
+                raise RuleNotImplemented()
+        return ('appearance', MenuAppearance(d))
     
+    def visit_menu_appearance_property_line(self, node, visited_children):
+        return visited_children[1]
+    
+    def visit_menu_appearance_property(self, node, visited_children):
+        v = visited_children
+        match v[0].text:
+            case 'icon':
+                return (v[0].text, v[3])
+            case _: # pragma: no cover
+                raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")

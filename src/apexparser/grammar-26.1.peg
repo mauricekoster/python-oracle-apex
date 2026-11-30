@@ -1350,8 +1350,9 @@ menu_direct_property          = "type" ":" ws ( "menuEntry" / "subMenu" / "separ
                                 / "label" ":" ws string_like_value
                                 / "parentMenu" ":" ws reference
 
-menu_group_block              = menu_layout
-                                / menu_behavior
+menu_group_block              = menu_appearance
+                              / menu_layout
+                              / menu_behavior
 
 menu_layout                      = indent "layout" ws "{" line_end menu_layout_property_line* indent "}" line_end
 menu_layout_property_line        = indent menu_layout_property line_end
@@ -1364,6 +1365,11 @@ menu_behavior_property             = "type" ":" ws ( "redirectThisApp" / "redire
                                      / "target" ":" ws value
                                      / "targetUrl" ":" ws string_like_value
                                      / "linkAttributes" ":" ws string_like_value
+
+menu_appearance                      = indent "appearance" ws "{" line_end menu_appearance_property_line* indent "}" line_end
+menu_appearance_property_line        = indent menu_appearance_property line_end
+menu_appearance_property             = "icon" ":" ws string_like_value
+
 
 #menu_child_component          = trigger_action_a
 validation               = indent "validation" (required_ws component_id)? ws "(" line_end validation_body_line* indent ")" line_end

@@ -19,25 +19,24 @@ def test_menu_properties(apex_parser):
 """)
 
     assert isinstance(m, Menu)
-    assert m.variant == 'menu'
 
     assert m.type == 'separator'
     assert m.label == 'Bananana'
     assert m.parentMenu == '@parent'
 
-def test_menu_layout(apex_parser):
+def test_menu_appearance(apex_parser):
     m: Menu = apex_parser.parse(
 """menu A (
-        layout {
-            sequence: 10
-        }
+        appearance {
+                    icon: fa-package
+                }
     )
 """)
 
     assert isinstance(m, Menu)
-    assert m.variant == 'menu'
 
-    assert m.layout.sequence == 10
+    assert m.appearance.icon == 'fa-package'
+
 
 def test_menu_behavior(apex_parser):
     m: Menu = apex_parser.parse(
@@ -58,9 +57,21 @@ def test_menu_behavior(apex_parser):
 """)
 
     assert isinstance(m, Menu)
-    assert m.variant == 'menu'
     
     assert m.behavior.type == 'redirectThisApp'
     assert type(m.behavior.target) is dict
     assert m.behavior.targetUrl == 'http://example.com'
     assert m.behavior.linkAttributes == 'attrs'
+
+def test_menu_layout(apex_parser):
+    m: Menu = apex_parser.parse(
+"""menu A (
+        layout {
+            sequence: 10
+        }
+    )
+""")
+
+    assert isinstance(m, Menu)
+
+    assert m.layout.sequence == 10

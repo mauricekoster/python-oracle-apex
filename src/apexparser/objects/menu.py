@@ -22,7 +22,12 @@ class MenuBehavior(ApexGroup):
     @property
     def linkAttributes(self):
         return self.properties.get('linkAttributes', None)
+
     
+class MenuAppearance(ApexGroup):
+    @property
+    def icon(self):
+        return self.properties.get('icon', None)
     
 
 class Menu(ApexObject):
@@ -49,5 +54,8 @@ class Menu(ApexObject):
     def behavior(self) -> MenuBehavior:
         return self.groups.get('behavior', None)
     
+    @property
+    def appearance(self) -> MenuAppearance:
+        return self.groups.get('appearance', None)
     
     # Children
