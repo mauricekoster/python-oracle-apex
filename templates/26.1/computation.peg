@@ -8,6 +8,7 @@ computation_direct_property       = "itemName" ":" ws string_like_value
 
 computation_group_block           = computation_execution
                                     / computation_computation
+                                    / computation_security
                                     / computation_server_side_condition
 
 computation_execution             = indent "execution" ws "{" line_end computation_execution_property_line* indent "}" line_end
@@ -48,3 +49,6 @@ computation_server_side_condition_property             = "type" ":" ws string_li
                                                        / "text" ":" ws string_like_value 
                                                        / "list" ":" ws array_of_string_like_value 
                                                        
+computation_security                      = indent "security" ws "{" line_end computation_security_property_line* indent "}" line_end
+computation_security_property_line        = indent computation_security_property line_end
+computation_security_property             = "authorizationScheme" ":" ws reference                                                        

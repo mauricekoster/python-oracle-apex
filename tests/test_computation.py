@@ -74,6 +74,21 @@ def test_computation_computation(apex_parser):
     assert c.computation.sqlQuery == '```sql\nselect * from DUAL\n```'
 
 
+def test_computation_security(apex_parser):
+    c: Computation = apex_parser.parse(
+"""computation A (
+        itemName: name
+        security {
+            authorizationScheme: @contribution-rights
+        }
+    )
+""")
+
+    assert isinstance(c, Computation)
+    assert c.itemName == 'name'
+    assert c.security.authorizationScheme == '@contribution-rights'
+
+
 def test_computation_server_side_condition(apex_parser):
     c: Computation = apex_parser.parse(
 """computation A (

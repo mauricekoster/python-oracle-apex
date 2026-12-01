@@ -154,7 +154,7 @@ class PageItemVisitor:
     def visit_page_item_appearance_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'template' | 'cssClasses' | 'templateOptions' | 'width' | 'valuePlaceholder' | 'height' | 'width' | 'formatMask':
+            case 'template' | 'cssClasses' | 'templateOptions' | 'width' | 'valuePlaceholder' | 'height' | 'width' | 'formatMask' | 'icon':
                 return (v[0].text, v[3])
             case _: # pragma: no cover
                 raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")
@@ -245,7 +245,7 @@ class PageItemVisitor:
     def visit_page_item_lov_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'lov' | 'displayNullValue' | 'nullDisplayValue' | 'sqlQuery' | 'displayExtraValues':
+            case 'lov' | 'displayNullValue' | 'nullDisplayValue' | 'sqlQuery' | 'displayExtraValues' | 'staticValues':
                 return (v[0].text, v[3])
             case 'type':
                 return (v[0].text, v[3][0].text)

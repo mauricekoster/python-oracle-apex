@@ -222,6 +222,22 @@ def test_region_gen_ai(apex_parser):
     assert r.genAI.naturalLanguageSupport == True
 
 
+def test_region_heading(apex_parser):
+    r = apex_parser.parse(
+"""region A (
+        heading {
+            fixedTo: none
+        }
+    )
+""")
+
+# TODO: heading
+
+    assert isinstance(r, Region)
+    assert r.heading.fixedTo == 'none'
+
+
+
 def test_region_layout(apex_parser):
     r = apex_parser.parse(
 """region (

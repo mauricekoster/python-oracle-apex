@@ -463,6 +463,11 @@ class RegionToolbar(ApexGroup):
     def addButtonLabel(self):
         return self.properties.get('addButtonLabel', None)
     
+class RegionHeading(ApexGroup):
+    @property
+    def fixedTo(self):
+        return self.properties.get('fixedTo', None)
+    
 
 class Region(ApexObject):
     # direct
@@ -584,6 +589,10 @@ class Region(ApexObject):
     @property
     def toolbar(self) -> RegionToolbar:
         return self.groups.get('toolbar', None)
+    
+    @property
+    def heading(self) -> RegionHeading:
+        return self.groups.get('heading', None)
     
     
     # child

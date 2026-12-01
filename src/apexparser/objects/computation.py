@@ -15,6 +15,11 @@ class ComputationComputation(ApexGroup):
     def sqlQuery(self):
         return self.properties.get('sqlQuery', None)
 
+class ComputationSecurity(ApexGroup):
+    @property
+    def authorizationScheme(self):
+        return self.properties.get('authorizationScheme', None)
+    
 
 class ComputationServerSideCondition(ApexGroup):
     @property
@@ -46,4 +51,8 @@ class Computation(ApexObject):
     @property
     def serverSideCondition(self) -> ComputationServerSideCondition:
         return self.groups.get('serverSideCondition', None)
+
+    @property
+    def security(self) -> ComputationSecurity:
+        return self.groups.get('security', None)
     

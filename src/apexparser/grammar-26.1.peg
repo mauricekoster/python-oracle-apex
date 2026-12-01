@@ -151,6 +151,7 @@ region_group_block                  = region_accessibility
                                     / region_download
                                     / region_entity_title
                                     / region_gen_ai
+                                    / region_heading
                                     / region_image
                                     / region_layout
                                     / region_legend
@@ -168,6 +169,16 @@ region_group_block                  = region_accessibility
                                     / region_source
                                     / region_title
                                     / region_toolbar
+
+
+region_child_component              = facet
+                                    / action
+                                    / column
+                                    / series
+                                    / axis
+                                    / saved_report
+                                    / filter
+
 
 region_layout                       = indent "layout" ws "{" line_end region_layout_property_line* indent "}" line_end
 region_layout_property_line         = indent region_layout_property line_end
@@ -495,14 +506,13 @@ region_toolbar_property             = "show" ":" ws boolean
                                     / "controls" ":" ws array_of_string_like_value 
                                     / "addButtonLabel" ":" ws string_like_value 
 
-
-region_child_component              = facet
-                                    / action
-                                    / column
-                                    / series
-                                    / axis
-                                    / saved_report
-                                    / filter
+region_heading                      = indent "heading" ws "{" line_end region_heading_property_line* indent "}" line_end
+region_heading_property_line        = indent region_heading_property line_end
+region_heading_property             = "type" ":" ws ( "columnNames" / "columnNamesInitcap" / "customHeadings" / "plsqlFunctionBody" / "none" ) 
+                                    / "plsqlFunctionBody" ":" ws code_block 
+                                    / "fixedTo" ":" ws ( "none" / "region" / "page" ) 
+                                    / "fixedReportHeight" ":" ws number 
+                                    / "maxReportHeight" ":" ws number 
 page_item                           = indent "pageItem" (required_ws component_id)? ws "(" line_end page_item_body_line* indent ")" line_end
 page_item_body_line                 = page_item_direct_property_line
                                     / page_item_group_block
@@ -863,6 +873,7 @@ computation_direct_property       = "itemName" ":" ws string_like_value
 
 computation_group_block           = computation_execution
                                     / computation_computation
+                                    / computation_security
                                     / computation_server_side_condition
 
 computation_execution             = indent "execution" ws "{" line_end computation_execution_property_line* indent "}" line_end
@@ -903,6 +914,9 @@ computation_server_side_condition_property             = "type" ":" ws string_li
                                                        / "text" ":" ws string_like_value 
                                                        / "list" ":" ws array_of_string_like_value 
                                                        
+computation_security                      = indent "security" ws "{" line_end computation_security_property_line* indent "}" line_end
+computation_security_property_line        = indent computation_security_property line_end
+computation_security_property             = "authorizationScheme" ":" ws reference                                                        
 dynamic_action                      = indent "dynamicAction" (required_ws component_id)? ws "(" line_end dynamic_action_body_line* indent ")" line_end
 dynamic_action_body_line            = dynamic_action_direct_property_line
                                     / dynamic_action_group_block

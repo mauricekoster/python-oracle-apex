@@ -57,7 +57,7 @@ class ButtonVisitor:
     def visit_button_layout_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'sequence' | 'slot' | 'region' | 'columnCssClasses':
+            case 'sequence' | 'slot' | 'region' | 'columnCssClasses' | 'startNewRow' | 'newColumn':
                 return (v[0].text, v[3])
             # case 'alignment':
             #     return (v[0].text, v[3][0].text)
