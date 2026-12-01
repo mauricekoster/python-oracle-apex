@@ -7,6 +7,12 @@ class DynamicActionExecution(ApexGroup):
         return self.properties.get('sequence', None)
 
 
+class DynamicActionSecurity(ApexGroup):
+    @property
+    def authorizationScheme(self):
+        return self.properties.get('authorizationScheme', None)
+    
+
 class DynamicActionWhen(ApexGroup):
     @property
     def event(self):
@@ -70,3 +76,8 @@ class DynamicAction(ApexObject):
     @property
     def when(self) -> DynamicActionWhen:
         return self.groups.get('when', DynamicActionWhen())
+
+    @property
+    def security(self) -> DynamicActionSecurity:
+        return self.groups.get('security', None)
+    

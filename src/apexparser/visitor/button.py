@@ -57,14 +57,14 @@ class ButtonVisitor:
     def visit_button_layout_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            # case 'sequence' | 'slot' | 'region':
-            #     return (v[0].text, v[3])
+            case 'sequence' | 'slot' | 'region' | 'columnCssClasses':
+                return (v[0].text, v[3])
             # case 'alignment':
             #     return (v[0].text, v[3][0].text)
             # case 'enableMetaTags' | 'enableDuplicatePageSubmissions':
             #     return (v[0].text, v[3])
             case _: # pragma: no cover
-                raise RuleNotImplemented()
+                raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")
 
 
     def visit_button_appearance(self, node, visited_children):

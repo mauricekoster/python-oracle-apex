@@ -40,6 +40,19 @@ def test_dynamic_action_execution(apex_parser):
     assert d.execution.sequence == 10
 
 
+def test_dynamic_action_security(apex_parser):
+    d = apex_parser.parse(
+"""dynamicAction A (
+        security {
+            authorizationScheme: !@contribution-rights
+        }
+    )
+""")
+
+    assert isinstance(d, DynamicAction)
+    assert d.security.authorizationScheme == '!@contribution-rights'
+
+
 def test_dynamic_action_when(apex_parser):
     d = apex_parser.parse(
 """dynamicAction A (

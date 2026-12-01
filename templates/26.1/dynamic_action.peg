@@ -8,9 +8,10 @@ dynamic_action_direct_property_line = indent dynamic_action_direct_property line
 dynamic_action_direct_property      = "name" ":" ws string_like_value
                                     / "???" ":" ws string_like_value
 
-dynamic_action_group_block          = dynamic_action_execution
+dynamic_action_group_block          = dynamic_action_client_side_condition
+                                    / dynamic_action_execution
+                                    / dynamic_action_security
                                     / dynamic_action_when
-                                    / dynamic_action_client_side_condition
 
 dynamic_action_execution            =  indent "execution" ws "{" line_end dynamic_action_execution_property_line* indent "}" line_end
 dynamic_action_execution_property_line =  indent dynamic_action_execution_property line_end
@@ -45,5 +46,9 @@ dynamic_action_client_side_condition_property = "type" ":" ws ( "item=value" / "
                                     / "type" ":" ws ( "itemColumn=value" / "itemColumn!=value" / "itemColumn>value" / "itemColumn>=value" / "itemColumn<value" / "itemColumn<=value" / "itemColumnIsNull" / "itemColumnIsNotNull" / "itemColumnIsInList" / "itemColumnIsNotInList" / "jsExpression" )
                                     / "componentType" ":" ws ( "item" / "column" )
                                     / "column" ":" ws string_like_value
+
+dynamic_action_security                      = indent "security" ws "{" line_end dynamic_action_security_property_line* indent "}" line_end
+dynamic_action_security_property_line        = indent dynamic_action_security_property line_end
+dynamic_action_security_property             = "authorizationScheme" ":" ws string_like_value
 
 dynamic_action_child_component      = action
