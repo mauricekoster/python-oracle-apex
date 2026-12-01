@@ -16,6 +16,16 @@ class ComputationComputation(ApexGroup):
         return self.properties.get('sqlQuery', None)
 
 
+class ComputationServerSideCondition(ApexGroup):
+    @property
+    def type(self):
+        return self.properties.get('type', None)
+    
+    @property
+    def item(self):
+        return self.properties.get('item', None)
+    
+
 class Computation(ApexObject):
     # Properties
     
@@ -32,3 +42,8 @@ class Computation(ApexObject):
     @property
     def computation(self) -> ComputationComputation:
         return self.groups.get('computation', None)
+
+    @property
+    def serverSideCondition(self) -> ComputationServerSideCondition:
+        return self.groups.get('serverSideCondition', None)
+    

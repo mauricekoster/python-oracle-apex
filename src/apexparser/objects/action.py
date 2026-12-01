@@ -110,6 +110,13 @@ class ActionSettings(ApexGroup):
     def plsqlCode(self):
         return self.properties.get('plsqlCode', None)
     
+    @property
+    def suppressChangeEvent(self):
+        return self.properties.get('suppressChangeEvent', None)
+
+    @property
+    def value(self):
+        return self.properties.get('value', None)
     
 
 class Action(ApexObject):

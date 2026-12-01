@@ -72,3 +72,21 @@ def test_computation_computation(apex_parser):
     assert c.itemName == 'name'
 
     assert c.computation.sqlQuery == '```sql\nselect * from DUAL\n```'
+
+
+def test_computation_server_side_condition(apex_parser):
+    c: Computation = apex_parser.parse(
+"""computation A (
+        itemName: name
+        serverSideCondition {
+            type: itemIsNull
+            item: P1_VIEW_SELECTOR
+        }
+    )
+""")
+
+    assert isinstance(c, Computation)
+    assert c.itemName == 'name'
+    assert c.serverSideCondition.type == 'itemIsNull'
+    assert c.serverSideCondition.item == 'P1_VIEW_SELECTOR'
+

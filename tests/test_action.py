@@ -175,6 +175,8 @@ def test_action_settings(apex_parser):
             plsqlCode:
                 ```plsql
                 ```
+            value: R
+            suppressChangeEvent: true
         }
     )
 """)

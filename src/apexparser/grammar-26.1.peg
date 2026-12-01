@@ -863,6 +863,7 @@ computation_direct_property       = "itemName" ":" ws string_like_value
 
 computation_group_block           = computation_execution
                                     / computation_computation
+                                    / computation_server_side_condition
 
 computation_execution             = indent "execution" ws "{" line_end computation_execution_property_line* indent "}" line_end
 computation_execution_property_line = indent computation_execution_property line_end
@@ -883,6 +884,25 @@ computation_computation_property  = "type" ":" ws ( "staticValue" / "item" / "sq
                                     / "javaScriptFunctionBody" ":" ws code_block
                                     / "itemName" ":" ws string_like_value
                                     / "preference" ":" ws string_like_value
+
+computation_server_side_condition                      = indent "serverSideCondition" ws "{" line_end computation_server_side_condition_property_line* indent "}" line_end
+computation_server_side_condition_property_line        = indent computation_server_side_condition_property line_end
+computation_server_side_condition_property             = "type" ":" ws string_like_value 
+                                                       / "sqlQuery" ":" ws code_block 
+                                                       / "language" ":" ws ( "sql" / "plsql" / "javaScript-mle" ) 
+                                                       / "sqlExpression" ":" ws code_block 
+                                                       / "plsqlExpression" ":" ws code_block 
+                                                       / "javaScriptExpression" ":" ws code_block 
+                                                       / "plsqlFunctionBody" ":" ws code_block 
+                                                       / "javaScriptFunctionBody" ":" ws code_block 
+                                                       / "value" ":" ws string_like_value 
+                                                       / "item" ":" ws string_like_value 
+                                                       / "preference" ":" ws string_like_value 
+                                                       / "page" ":" ws number 
+                                                       / "pages" ":" ws array_of_number 
+                                                       / "text" ":" ws string_like_value 
+                                                       / "list" ":" ws array_of_string_like_value 
+                                                       
 dynamic_action                      = indent "dynamicAction" (required_ws component_id)? ws "(" line_end dynamic_action_body_line* indent ")" line_end
 dynamic_action_body_line            = dynamic_action_direct_property_line
                                     / dynamic_action_group_block
@@ -1012,6 +1032,9 @@ action_settings_property             = "type" ":" ws ( "sqlQuery" / "something-e
                                        / "itemsToSubmit" ":" ws one_or_more_string_like_values
                                        # action: executeJsCode
                                        / "jsCode" ":" ws code_block
+                                       # action: setValue
+                                       / "suppressChangeEvent" ":" ws boolean
+                                       / "value" ":" ws string_like_value
 facet                       = indent "facet" (required_ws component_id)? ws "(" line_end facet_body_line* indent ")" line_end
 facet_body_line             = facet_direct_property_line
                             / facet_group_block
