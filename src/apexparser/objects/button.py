@@ -74,7 +74,9 @@ class ButtonSecurity(ApexGroup):
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
     
-    
+
+class ButtonAdvanced(ApexGroup):
+    pass
     
 class Button(ApexObject):
     def __init__(self, component_id=None, initial_data={}):
@@ -111,4 +113,8 @@ class Button(ApexObject):
     @property
     def security(self) -> ButtonSecurity:
         return self.groups.get('security', None)
+
+    @property
+    def advanced(self) -> ButtonAdvanced:
+        return self.groups.get('advanced', None)
     

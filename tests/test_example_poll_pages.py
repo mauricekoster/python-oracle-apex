@@ -19,3 +19,8 @@ def test_page_p00003(apex_parser):
 def test_page_p00004(apex_parser):
     p = apex_parser.parse_file("examples/poll/pages/p00004-settings.apx")
     assert p.name == "Administration"
+
+
+def test_page_p00005(apex_parser):
+    p = apex_parser.parse_file("examples/poll/pages/p00005-publish-poll.apx")
+    assert p.name == "Publish Poll"

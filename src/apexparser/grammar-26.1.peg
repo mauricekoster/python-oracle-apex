@@ -709,7 +709,8 @@ button_direct_property_line         = indent button_direct_property line_end
 button_direct_property              = "buttonName" ":" ws string_like_value
                                     / "label" ":" ws string_like_value
 
-button_group_block                  = button_appearance
+button_group_block                  = button_advanced
+                                    / button_appearance
                                     / button_behavior
                                     / button_confirmation
                                     / button_layout
@@ -780,6 +781,16 @@ button_confirmation_property             = "message" ":" ws code_block
 button_security                      = indent "security" ws "{" line_end button_security_property_line* indent "}" line_end
 button_security_property_line        = indent button_security_property line_end
 button_security_property             = "authorizationScheme" ":" ws reference
+
+button_advanced                      = indent "advanced" ws "{" line_end button_advanced_property_line* indent "}" line_end
+button_advanced_property_line        = indent button_advanced_property line_end
+button_advanced_property             =  "htmlDomId" ":" ws string_like_value 
+                                     / "staticId" ":" ws string_like_value 
+                                     / "customAttributes" ":" ws string_like_value 
+                                     / "preText" ":" ws code_block 
+                                     / "postText" ":" ws code_block 
+                                     / "requestSourceType" ":" ws ( "staticValue" / "databaseColumn" / "item" / "sqlQuerySingleValue" / "sqlQueryMultipleValues" / "plsqlExpression" / "plsqlFunctionBody" / "preference" / "null" ) 
+                                     / "requestSource" ":" ws code_block 
 process                             = indent "process" (required_ws component_id)? ws "(" line_end process_body_line* indent ")" line_end
 process_body_line                   = process_direct_property_line
                                     / process_group_block

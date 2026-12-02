@@ -9,6 +9,20 @@ def test_button_0(apex_parser):
 
     assert isinstance(b, Button)
 
+
+def test_button_advanced(apex_parser):
+    b: Button = apex_parser.parse(
+"""button A (
+        advanced {
+            customAttributes: style="text-align: center;"
+        }
+    )
+""")
+
+    assert isinstance(b, Button)
+
+
+
 def test_button_behavior(apex_parser):
     b: Button = apex_parser.parse(
 """button A (
