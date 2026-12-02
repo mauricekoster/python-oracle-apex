@@ -18,6 +18,7 @@ column_group_block            = column_advanced
                                 / column_appearance
                                 / column_column_filter
                                 / column_column_formatting
+                                / column_enable_users_to
                                 / column_export_printing
                                 / column_gen_ai
                                 / column_heading
@@ -132,4 +133,17 @@ column_gen_ai_property             = "columnContext" ":" ws code_block
                                    / "lov" ":" ws reference 
                                    / "sqlQuery" ":" ws code_block 
                                    / "staticValues" ":" ws code_block 
-                                       
+
+column_enable_users_to                      = indent "enableUsersTo" ws "{" line_end column_enable_users_to_property_line* indent "}" line_end
+column_enable_users_to_property_line        = indent column_enable_users_to_property line_end
+column_enable_users_to_property             = "hide" ":" ws boolean 
+                                            / "sort" ":" ws boolean 
+                                            / "filter" ":" ws boolean 
+                                            / "highlight" ":" ws boolean 
+                                            / "controlBreakAggregate" ":" ws boolean 
+                                            / "controlBreak" ":" ws boolean 
+                                            / "aggregate" ":" ws boolean 
+                                            / "compute" ":" ws boolean 
+                                            / "chart" ":" ws boolean 
+                                            / "groupBy" ":" ws boolean 
+                                            / "pivot" ":" ws boolean 

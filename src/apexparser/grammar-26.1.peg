@@ -148,6 +148,7 @@ region_group_block                  = region_accessibility
                                     / region_chart_layout
                                     / region_component_appearance
                                     / region_component_advanced
+                                    / region_config
                                     / region_download
                                     / region_entity_title
                                     / region_gen_ai
@@ -306,6 +307,8 @@ region_settings_property            = "timeAxisType" ":" ws ( "auto" / "disabled
                                     / "viewEditLink" ":" ws value
                                     # plugin/acl warning
                                     / "administrationPageLink" ":" ws value
+                                    # plugin/authorizationAdministration
+                                    / "pageReportPage" ":" ws number
 
 region_plugin_avatar                = indent "plugin-avatar" ws "{" line_end region_plugin_avatar_property_line* indent "}" line_end
 region_plugin_avatar_property_line  = indent region_plugin_avatar_property line_end
@@ -513,6 +516,10 @@ region_heading_property             = "type" ":" ws ( "columnNames" / "columnNam
                                     / "fixedTo" ":" ws ( "none" / "region" / "page" ) 
                                     / "fixedReportHeight" ":" ws number 
                                     / "maxReportHeight" ":" ws number 
+
+region_config                      = indent "config" ws "{" line_end region_config_property_line* indent "}" line_end
+region_config_property_line        = indent region_config_property line_end
+region_config_property             = "buildOption" ":" ws reference
 page_item                           = indent "pageItem" (required_ws component_id)? ws "(" line_end page_item_body_line* indent ")" line_end
 page_item_body_line                 = page_item_direct_property_line
                                     / page_item_group_block
@@ -1127,6 +1134,7 @@ column_group_block            = column_advanced
                                 / column_appearance
                                 / column_column_filter
                                 / column_column_formatting
+                                / column_enable_users_to
                                 / column_export_printing
                                 / column_gen_ai
                                 / column_heading
@@ -1241,7 +1249,20 @@ column_gen_ai_property             = "columnContext" ":" ws code_block
                                    / "lov" ":" ws reference 
                                    / "sqlQuery" ":" ws code_block 
                                    / "staticValues" ":" ws code_block 
-                                       
+
+column_enable_users_to                      = indent "enableUsersTo" ws "{" line_end column_enable_users_to_property_line* indent "}" line_end
+column_enable_users_to_property_line        = indent column_enable_users_to_property line_end
+column_enable_users_to_property             = "hide" ":" ws boolean 
+                                            / "sort" ":" ws boolean 
+                                            / "filter" ":" ws boolean 
+                                            / "highlight" ":" ws boolean 
+                                            / "controlBreakAggregate" ":" ws boolean 
+                                            / "controlBreak" ":" ws boolean 
+                                            / "aggregate" ":" ws boolean 
+                                            / "compute" ":" ws boolean 
+                                            / "chart" ":" ws boolean 
+                                            / "groupBy" ":" ws boolean 
+                                            / "pivot" ":" ws boolean 
 branch               = indent "branch" (required_ws component_id)? ws "(" line_end branch_body_line* indent ")" line_end
 branch_body_line     = branch_direct_property_line
                        / branch_group_block

@@ -131,6 +131,20 @@ def test_column_column_formatting(apex_parser):
     assert c.columnFormatting.htmlExpression == '#SALES_TREND_PERCENTAGE#%'
 
 
+def test_column_enable_users_to(apex_parser):
+    c: Column = apex_parser.parse(
+"""column A (
+        type: plainText
+        enableUsersTo {
+            pivot: false
+        }
+    )
+""")
+
+    assert isinstance(c, Column)
+    assert c.enableUsersTo.pivot == False
+
+
 def test_column_export_printing(apex_parser):
     c: Column = apex_parser.parse(
 """column A (

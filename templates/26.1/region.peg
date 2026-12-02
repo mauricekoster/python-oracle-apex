@@ -21,6 +21,7 @@ region_group_block                  = region_accessibility
                                     / region_chart_layout
                                     / region_component_appearance
                                     / region_component_advanced
+                                    / region_config
                                     / region_download
                                     / region_entity_title
                                     / region_gen_ai
@@ -179,6 +180,8 @@ region_settings_property            = "timeAxisType" ":" ws ( "auto" / "disabled
                                     / "viewEditLink" ":" ws value
                                     # plugin/acl warning
                                     / "administrationPageLink" ":" ws value
+                                    # plugin/authorizationAdministration
+                                    / "pageReportPage" ":" ws number
 
 region_plugin_avatar                = indent "plugin-avatar" ws "{" line_end region_plugin_avatar_property_line* indent "}" line_end
 region_plugin_avatar_property_line  = indent region_plugin_avatar_property line_end
@@ -386,3 +389,7 @@ region_heading_property             = "type" ":" ws ( "columnNames" / "columnNam
                                     / "fixedTo" ":" ws ( "none" / "region" / "page" ) 
                                     / "fixedReportHeight" ":" ws number 
                                     / "maxReportHeight" ":" ws number 
+
+region_config                      = indent "config" ws "{" line_end region_config_property_line* indent "}" line_end
+region_config_property_line        = indent region_config_property line_end
+region_config_property             = "buildOption" ":" ws reference

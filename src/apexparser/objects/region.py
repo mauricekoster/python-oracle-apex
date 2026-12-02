@@ -469,6 +469,12 @@ class RegionHeading(ApexGroup):
         return self.properties.get('fixedTo', None)
     
 
+class RegionConfig(ApexGroup):
+    @property
+    def buildOption(self):
+        return self.properties.get('buildOption', None)
+    
+
 class Region(ApexObject):
     # direct
 
@@ -593,6 +599,10 @@ class Region(ApexObject):
     @property
     def heading(self) -> RegionHeading:
         return self.groups.get('heading', None)
+
+    @property
+    def config(self) -> RegionConfig:
+        return self.groups.get('config', None)
     
     
     # child

@@ -61,7 +61,7 @@ class RegionVisitor:
     def visit_region_layout_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'sequence' | 'slot' | 'parentRegion' | 'startNewRow' | 'columnSpan':
+            case 'sequence' | 'slot' | 'parentRegion' | 'startNewRow' | 'columnSpan' | 'newColumn':
                 return (v[0].text, v[3])
             # case 'reloadOnSubmit' | 'duplicateSubmissionUrl':
             #     return (v[0].text, v[3][0].text)
@@ -128,7 +128,7 @@ class RegionVisitor:
     def visit_region_advanced_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'htmlDomId' | 'regionDisplaySelector' | 'savedReportMappingIdentifier':
+            case 'htmlDomId' | 'regionDisplaySelector' | 'savedReportMappingIdentifier' | 'excludeTitleFromTranslation':
                 return (v[0].text, v[3])
             case _: # pragma: no cover
                 raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")
@@ -204,7 +204,7 @@ class RegionVisitor:
                     'displayAvatar' | 'displayBadge' | 'overline' |\
                     'compactNosThreshold' | 'currentFacetsSelector' | 'displayChartForTopNValues' | 'supplementalInfo' | 'viewEditLink' | 'administrationPageLink':
                 return (v[0].text, v[3])
-            case 'displayColumn' | 'startDateColumn' | 'additionalCalendarViews' | 'maxEventsDay':
+            case 'displayColumn' | 'startDateColumn' | 'additionalCalendarViews' | 'maxEventsDay' | 'pageReportPage':
                 return (v[0].text, v[3])
             case 'timeAxisType' | 'zoomAndScroll' | 'outputAs' | 'export':
                 return (v[0].text, v[3][0].text)
@@ -577,7 +577,7 @@ class RegionVisitor:
     def visit_region_actions_menu_property(self, node, visited_children):
         v = visited_children[0]
         match v[0].text:
-            case 'savePublicReport':
+            case 'savePublicReport' | 'pivot' | 'subscription':
                 return (v[0].text, v[3])
             #case '':
             #    return (v[0].text, v[3][0].text)
@@ -717,5 +717,28 @@ class RegionVisitor:
             #    return (v[0].text, v[3])
             case 'fixedTo':
                 return (v[0].text, v[3][0].text)
+            case _: # pragma: no cover
+                raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")
+
+    def visit_region_config(self, node, visited_children):
+        parts = visited_children[5]
+        d = {}
+        for item in parts:
+            if type(item) is tuple:
+                d[item[0]] = item[1]
+            else: # pragma: no cover
+                raise RuleNotImplemented()
+        return ('config', RegionConfig(d))
+    
+    def visit_region_config_property_line(self, node, visited_children):
+        return visited_children[1]
+    
+    def visit_region_config_property(self, node, visited_children):
+        v = visited_children
+        match v[0].text:
+            case 'buildOption':
+                return (v[0].text, v[3])
+            #case '':
+            #    return (v[0].text, v[3][0].text)
             case _: # pragma: no cover
                 raise RuleNotImplemented(f"rule: {node.expr_name}   text: '{node.text}'")

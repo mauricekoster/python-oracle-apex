@@ -230,7 +230,12 @@ class ColumnGenAI(ApexGroup):
     def sqlQuery(self):
         return self.properties.get('sqlQuery', None)
     
+class ColumnEnableUsersTo(ApexGroup):
+    @property
+    def pivot(self):
+        return self.properties.get('pivot', None)
     
+
 class Column(ApexObject):
     
     # Properties
@@ -313,6 +318,9 @@ class Column(ApexObject):
     def genAI(self) -> ColumnGenAI:
         return self.groups.get('genAI', None)
     
+    @property
+    def enableUsersTo(self) -> ColumnEnableUsersTo:
+        return self.groups.get('enableUsersTo', None)
     
 
     # Child

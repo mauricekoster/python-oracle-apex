@@ -174,6 +174,19 @@ def test_region_component_appearance(apex_parser):
     assert r.componentAppearance.fixedRowHeight == False
 
 
+def test_region_config(apex_parser):
+    r = apex_parser.parse(
+"""region A (
+         config {
+            buildOption: @feature-access-control
+        }
+    )
+""")
+
+    assert isinstance(r, Region)
+    assert r.config.buildOption == '@feature-access-control'
+
+
 def test_region_download(apex_parser):
     r = apex_parser.parse(
 """region A (

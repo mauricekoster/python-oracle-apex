@@ -8,4 +8,14 @@ def test_page_p00001(apex_parser):
 
 def test_page_p00002(apex_parser):
     p = apex_parser.parse_file("examples/poll/pages/p00002-build-options.apx")
-    assert p.name == "&APPLICATION_TITLE."
+    assert p.name == "Build Options"
+
+
+def test_page_p00003(apex_parser):
+    p = apex_parser.parse_file("examples/poll/pages/p00003-opt-out-confirm.apx")
+    assert p.name == "Opt Out Confirm"
+
+
+def test_page_p00004(apex_parser):
+    p = apex_parser.parse_file("examples/poll/pages/p00004-settings.apx")
+    assert p.name == "Administration"
