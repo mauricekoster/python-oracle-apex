@@ -1,10 +1,10 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class ProcessClear(ApexGroup):
+class ProcessClear(ModelGroup):
     pass
 
 
-class ProcessExecution(ApexGroup):
+class ProcessExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -18,7 +18,7 @@ class ProcessExecution(ApexGroup):
         return self.properties.get('runProcess', None)
 
 
-class ProcessAdvanced(ApexGroup):
+class ProcessAdvanced(ModelGroup):
     @property
     def staticId(self):
         return self.properties.get('staticId', None)
@@ -28,7 +28,7 @@ class ProcessAdvanced(ApexGroup):
         return self.properties.get('executionMappingIdentifier', None)
 
 
-class ProcessSource(ApexGroup):
+class ProcessSource(ModelGroup):
     @property
     def location(self):
         return self.properties.get('location', None)
@@ -58,7 +58,7 @@ class ProcessSource(ApexGroup):
         return self.properties.get('pkItem', None)
 
 
-class ProcessTarget(ApexGroup):
+class ProcessTarget(ModelGroup):
     @property
     def tableName(self):
         return self.properties.get('tableName', None)
@@ -76,13 +76,13 @@ class ProcessTarget(ApexGroup):
         return self.properties.get('returnKeyIntoItem', None)
     
 
-class ProcessSuccessMessage(ApexGroup):
+class ProcessSuccessMessage(ModelGroup):
     @property
     def successMessage(self):
         return self.properties.get('successMessage', None)
 
 
-class ProcessError(ApexGroup):
+class ProcessError(ModelGroup):
     @property
     def errorMessage(self):
         return self.properties.get('errorMessage', None)
@@ -92,7 +92,7 @@ class ProcessError(ApexGroup):
         return self.properties.get('displayLocation', None)
 
 
-class ProcessServerSideCondition(ApexGroup):
+class ProcessServerSideCondition(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -111,7 +111,7 @@ class ProcessServerSideCondition(ApexGroup):
     
     
 
-class Process(ApexObject):
+class Process(ModelComponent):
     # Properties
     @property
     def name(self):

@@ -1,4 +1,4 @@
-from .base import ApexObject, ApexGroup
+from model_lang.objects import ModelComponent, ModelGroup
 
 from .action import *
 from .branch import *

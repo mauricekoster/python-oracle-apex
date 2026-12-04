@@ -1,6 +1,6 @@
-from . import ApexGroup, ApexObject, Region, PageItem, Button, DynamicAction, Process
+from . import ModelGroup, ModelComponent, Region, PageItem, Button, DynamicAction, Process
 
-class PageAppearance(ApexGroup):
+class PageAppearance(ModelGroup):
     @property
     def pageMode(self):
         return self.properties.get('pageMode', None)
@@ -15,7 +15,13 @@ class PageAppearance(ApexGroup):
 
     @property
     def templateOptions(self):
-        return self.properties.get('templateOptions', None)
+        retval = self.properties.get('templateOptions', None)
+        if retval:
+            if type(retval) is list:
+                return retval
+            else:
+                return [retval]
+        return None
 
     @property
     def cssClasses(self):
@@ -26,7 +32,7 @@ class PageAppearance(ApexGroup):
         return self.properties.get('mediaType', None)
 
 
-class PageNavigation(ApexGroup):
+class PageNavigation(ModelGroup):
     @property
     def cursorFocus(self):
         return self.properties.get('cursorFocus', None)
@@ -36,7 +42,7 @@ class PageNavigation(ApexGroup):
         return self.properties.get('warnOnUnsavedChanges', None)
 
 
-class PageHtmlHeader(ApexGroup):
+class PageHtmlHeader(ModelGroup):
     @property
     def htmlHeader(self):
         return self.properties.get('htmlHeader', None)
@@ -46,10 +52,10 @@ class PageHtmlHeader(ApexGroup):
         return self.properties.get('pageHtmlBodyAttribute', None)
 
 
-class PageCss(ApexGroup):
+class PageCss(ModelGroup):
     pass
 
-class PageSecurity(ApexGroup):
+class PageSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
@@ -75,7 +81,7 @@ class PageSecurity(ApexGroup):
         return self.properties.get('browserCache', None)
 
 
-class PageAdvanced(ApexGroup):
+class PageAdvanced(ModelGroup):
     @property
     def enableMetaTags(self):
         return self.properties.get('enableMetaTags', None)
@@ -93,12 +99,12 @@ class PageAdvanced(ApexGroup):
         return self.properties.get('duplicateSubmissionUrl', None)
 
 
-class PageHelp(ApexGroup):
+class PageHelp(ModelGroup):
     @property
     def helpText(self):
         return self.properties.get('helpText', None)
 
-class PageJavaScript(ApexGroup):
+class PageJavaScript(ModelGroup):
     @property
     def fileUrls(self):
         return self.properties.get('fileUrls', None)
@@ -116,7 +122,7 @@ class PageJavaScript(ApexGroup):
         return self.properties.get('includeStandardJavaScriptAndCss', None)
 
 
-class PageDialog(ApexGroup):
+class PageDialog(ModelGroup):
     @property
     def resizable(self):
         return self.properties.get('resizable', None)
@@ -150,21 +156,18 @@ class PageDialog(ApexGroup):
         return self.properties.get('chained', None)
     
 
-class PageConfig(ApexGroup):
+class PageConfig(ModelGroup):
     @property
     def buildOption(self):
         return self.properties.get('buildOption', None)
 
-class PageComments(ApexGroup):
+class PageComments(ModelGroup):
     @property
     def comments(self):
         return self.properties.get('comments', None)
     
 
-class Page(ApexObject):
-    def __init__(self, component_id=None, initial_data={}):
-        super().__init__(component_id, initial_data)
-
+class Page(ModelComponent):
     def __str__(self):
         return f"Page<#{self.page} name: {self.name}>"
 

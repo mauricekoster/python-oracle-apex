@@ -1,10 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class PageItemLabel(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
-
+class PageItemLabel(ModelGroup):
     @property
     def label(self):
         return self.properties.get('label', None) 
@@ -13,7 +10,7 @@ class PageItemLabel(ApexGroup):
     def alignment(self):
         return self.properties.get('alignment', None) 
 
-class PageItemSettings(ApexGroup):
+class PageItemSettings(ModelGroup):
     @property
     def trimSpaces(self):
         return self.properties.get('trimSpaces', None)
@@ -51,7 +48,7 @@ class PageItemSettings(ApexGroup):
         return self.properties.get('executeValidations', None)
     
     
-class PageItemLayout(ApexGroup):
+class PageItemLayout(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -75,7 +72,7 @@ class PageItemLayout(ApexGroup):
     
     
 
-class PageItemSource(ApexGroup):    
+class PageItemSource(ModelGroup):    
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -101,7 +98,7 @@ class PageItemSource(ApexGroup):
         return self.properties.get('staticValue', None)
     
 
-class PageItemAppearance(ApexGroup):
+class PageItemAppearance(ModelGroup):
     @property
     def template(self):
         return self.properties.get('template', None)
@@ -123,26 +120,23 @@ class PageItemAppearance(ApexGroup):
         return self.properties.get('width', None)
     
 
-class PageItemValidation(ApexGroup):
-    def __init__(self, initial_data={}):
-            super().__init__(initial_data)
+class PageItemValidation(ModelGroup):
+    pass
 
 
-class PageItemAdvanced(ApexGroup):
+class PageItemAdvanced(ModelGroup):
     @property
     def cssClasses(self):
         return self.properties.get('cssClasses', None)
     
 
-class PageItemSessionState(ApexGroup):
-    def __init__(self, initial_data={}):
-            super().__init__(initial_data)
+class PageItemSessionState(ModelGroup):
+    pass
 
-class PageItemSecurity(ApexGroup):
-    def __init__(self, initial_data={}):
-            super().__init__(initial_data)
+class PageItemSecurity(ModelGroup):
+    pass
 
-class PageItemLov(ApexGroup):
+class PageItemLov(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -169,7 +163,7 @@ class PageItemLov(ApexGroup):
     
     
 
-class PageItemDefault(ApexGroup):
+class PageItemDefault(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -183,7 +177,7 @@ class PageItemDefault(ApexGroup):
         return self.properties.get('sqlQuerySingleValue', None)
     
 
-class PageItemServerSideCondition(ApexGroup):
+class PageItemServerSideCondition(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -193,7 +187,7 @@ class PageItemServerSideCondition(ApexGroup):
         return self.properties.get('sqlQuery', None)
 
 
-class PageItemHelp(ApexGroup):
+class PageItemHelp(ModelGroup):
     @property
     def inlineHelpText(self):
         return self.properties.get('inlineHelpText', None)
@@ -205,7 +199,7 @@ class PageItemHelp(ApexGroup):
     
 
 
-class PageItem(ApexObject):
+class PageItem(ModelComponent):
 
     @property
     def name(self):

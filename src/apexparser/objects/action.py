@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class ActionAffectedElements(ApexGroup):
+class ActionAffectedElements(ModelGroup):
     @property
     def selectionType(self):
         return self.properties.get('selectionType', None)
@@ -28,7 +28,7 @@ class ActionAffectedElements(ApexGroup):
         return self.properties.get('javaScriptExpression', None)
     
 
-class ActionExecution(ApexGroup):
+class ActionExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -46,7 +46,7 @@ class ActionExecution(ApexGroup):
         return self.properties.get('waitForResult', None)
 
 
-class ActionLayout(ApexGroup):
+class ActionLayout(ModelGroup):
     @property
     def position(self):
         return self.properties.get('position', None)
@@ -56,7 +56,7 @@ class ActionLayout(ApexGroup):
         return self.properties.get('sequence', None)
 
     
-class ActionAppearance(ApexGroup):
+class ActionAppearance(ModelGroup):
     @property
     def icon(self):
         return self.properties.get('icon', None)
@@ -78,7 +78,7 @@ class ActionAppearance(ApexGroup):
         return self.properties.get('cssClasses', None)
 
     
-class ActionBehavior(ApexGroup):
+class ActionBehavior(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -96,7 +96,7 @@ class ActionBehavior(ApexGroup):
         return self.properties.get('linkAttributes', None)
     
 
-class ActionSettings(ApexGroup):
+class ActionSettings(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -119,7 +119,7 @@ class ActionSettings(ApexGroup):
         return self.properties.get('value', None)
     
 
-class Action(ApexObject):
+class Action(ModelComponent):
 
     # Properties
 

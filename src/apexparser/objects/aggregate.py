@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class AggregateAdvanced(ApexGroup):
+class AggregateAdvanced(ModelGroup):
     @property
     def staticId(self):
         return self.properties.get('staticId', None)
@@ -11,7 +11,7 @@ class AggregateAdvanced(ApexGroup):
         return self.properties.get('enabled', None)
     
 
-class Aggregate(ApexObject):
+class Aggregate(ModelComponent):
     @property
     def function(self):
         return self.properties.get('function', None)

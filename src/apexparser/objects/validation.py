@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject, Column
+from . import ModelGroup, ModelComponent, Column
 
 
-class ValidationValidation(ApexGroup):
+class ValidationValidation(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -12,13 +12,13 @@ class ValidationValidation(ApexGroup):
     
     
 
-class ValidationExecution(ApexGroup):
+class ValidationExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
     
     
-class ValidationError(ApexGroup):
+class ValidationError(ModelGroup):
     @property
     def errorMessage(self):
         return self.properties.get('errorMessage', None)
@@ -36,7 +36,7 @@ class ValidationError(ApexGroup):
         return self.properties.get('associatedColumn', None)
 
 
-class ValidationServerSideCondition(ApexGroup):
+class ValidationServerSideCondition(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -48,7 +48,7 @@ class ValidationServerSideCondition(ApexGroup):
     
 
 
-class Validation(ApexObject):
+class Validation(ModelComponent):
     @property
     def name(self):
         return self.properties.get('name', None)

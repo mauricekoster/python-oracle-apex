@@ -1,4 +1,4 @@
-from apexparser.objects import *
+from ..objects import *
 from .utils import make_group, make_properties
 
 

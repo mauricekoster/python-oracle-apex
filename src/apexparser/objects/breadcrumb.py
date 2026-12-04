@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject, EntryB
+from . import ModelGroup, ModelComponent, EntryB
 
 
-class Breadcrumb(ApexObject):
+class Breadcrumb(ModelComponent):
     @property
     def name(self):
         return self.properties.get('name', "<NONAME>")

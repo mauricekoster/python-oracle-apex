@@ -1,12 +1,12 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class MenuLayout(ApexGroup):
+class MenuLayout(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
     
 
-class MenuBehavior(ApexGroup):
+class MenuBehavior(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -24,13 +24,13 @@ class MenuBehavior(ApexGroup):
         return self.properties.get('linkAttributes', None)
 
     
-class MenuAppearance(ApexGroup):
+class MenuAppearance(ModelGroup):
     @property
     def icon(self):
         return self.properties.get('icon', None)
     
 
-class Menu(ApexObject):
+class Menu(ModelComponent):
     # Properties
     @property
     def type(self):

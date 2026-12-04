@@ -1,18 +1,18 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class ControlBreakAdvanced(ApexGroup):
+class ControlBreakAdvanced(ModelGroup):
     @property
     def enabled(self):
         return self.properties.get('enabled', None)
     
 
-class ControlBreakLayout(ApexGroup):
+class ControlBreakLayout(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
     
 
-class ControlBreakSort(ApexGroup):
+class ControlBreakSort(ModelGroup):
     @property
     def direction(self):
         return self.properties.get('direction', None)
@@ -22,7 +22,7 @@ class ControlBreakSort(ApexGroup):
         return self.properties.get('nulls', None)
     
 
-class ControlBreak(ApexObject):
+class ControlBreak(ModelComponent):
     # Properties
     @property
     def column(self):

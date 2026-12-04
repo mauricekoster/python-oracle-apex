@@ -1,12 +1,12 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class FilterLabel(ApexGroup):
+class FilterLabel(ModelGroup):
     @property
     def label(self):
         return self.properties.get('label', None)
     
 
-class FilterLov(ApexGroup):
+class FilterLov(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -17,13 +17,13 @@ class FilterLov(ApexGroup):
     
     
 
-class FilterLayout(ApexGroup):
+class FilterLayout(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
     
 
-class FilterSuggestions(ApexGroup):
+class FilterSuggestions(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -41,7 +41,7 @@ class FilterSuggestions(ApexGroup):
         return self.properties.get('showLabel', None)
 
 
-class FilterSource(ApexGroup):
+class FilterSource(ModelGroup):
     @property
     def databaseColumn(self):
         return self.properties.get('databaseColumn', None)
@@ -55,7 +55,7 @@ class FilterSource(ApexGroup):
         return self.properties.get('dataType', None)
     
 
-class Filter(ApexObject):
+class Filter(ModelComponent):
     # Properties
     @property
     def name(self):

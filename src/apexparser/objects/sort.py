@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class SortSort(ApexGroup):
+class SortSort(ModelGroup):
     @property
     def direction(self):
         return self.properties.get('direction', None)
@@ -17,7 +17,7 @@ class SortSort(ApexGroup):
     
 
 
-class Sort(ApexObject):
+class Sort(ModelComponent):
 
     # Properties
 

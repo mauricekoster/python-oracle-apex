@@ -1,19 +1,19 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class SeriesExecution(ApexGroup):
+class SeriesExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
     
 
-class SeriesSource(ApexGroup):
+class SeriesSource(ModelGroup):
     @property
     def location(self):
         return self.properties.get('location', None)
     
     
 
-class SeriesColumnMapping(ApexGroup):
+class SeriesColumnMapping(ModelGroup):
     @property
     def label(self):
         return self.properties.get('label', None)
@@ -23,7 +23,7 @@ class SeriesColumnMapping(ApexGroup):
         return self.properties.get('value', None)
     
 
-class SeriesLine(ApexGroup):
+class SeriesLine(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -37,7 +37,7 @@ class SeriesLine(ApexGroup):
         return self.properties.get('style', None)
     
 
-class Series(ApexObject):
+class Series(ModelComponent):
 
     # Properties
 

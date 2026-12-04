@@ -1,9 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class FacetLabel(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetLabel(ModelGroup):
 
     @property
     def label(self):
@@ -13,27 +11,21 @@ class FacetLabel(ApexGroup):
     def showLabelForCurrentFacet(self):
         return self.properties.get('showLabelForCurrentFacet', None)
 
-class FacetLov(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetLov(ModelGroup):
 
     @property
     def type(self):
         return self.properties.get('type', None)
 
 
-class FacetLayout(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetLayout(ModelGroup):
 
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
 
 
-class FacetListEntries(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetListEntries(ModelGroup):
 
     @property
     def computeCounts(self):
@@ -44,18 +36,14 @@ class FacetListEntries(ApexGroup):
         return self.properties.get('maxDisplayedEntries', None)
 
 
-class FacetSource(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetSource(ModelGroup):
 
     @property
     def databaseColumn(self):
         return self.properties.get('databaseColumn', None)
 
     
-class Facet(ApexObject):
-    def __init__(self, component_id=None, initial_data={}):
-        super().__init__(component_id, initial_data)
+class Facet(ModelComponent):
 
     @property
     def name(self):

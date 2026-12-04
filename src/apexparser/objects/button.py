@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class ButtonLayout(ApexGroup):
+class ButtonLayout(ModelGroup):
     def __init__(self, initial_data={}):
         super().__init__(initial_data)
 
@@ -14,11 +14,11 @@ class ButtonLayout(ApexGroup):
         return self.properties.get('region', None)
 
 
-class ButtonAppearance(ApexGroup):
+class ButtonAppearance(ModelGroup):
     def __init__(self, initial_data={}):
         super().__init__(initial_data)
 
-class ButtonBehavior(ApexGroup):
+class ButtonBehavior(ModelGroup):
     @property
     def target(self):
         return self.properties.get('target', None)
@@ -49,7 +49,7 @@ class ButtonBehavior(ApexGroup):
     
     
     
-class ButtonServerSideCondition(ApexGroup):
+class ButtonServerSideCondition(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -59,7 +59,7 @@ class ButtonServerSideCondition(ApexGroup):
         return self.properties.get('item', None)
     
 
-class ButtonConfirmation(ApexGroup):
+class ButtonConfirmation(ModelGroup):
     @property
     def message(self):
         return self.properties.get('message', None)
@@ -69,21 +69,19 @@ class ButtonConfirmation(ApexGroup):
         return self.properties.get('style', None)
 
 
-class ButtonSecurity(ApexGroup):
+class ButtonSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
     
 
-class ButtonAdvanced(ApexGroup):
+class ButtonAdvanced(ModelGroup):
     pass
     
-class Button(ApexObject):
-    def __init__(self, component_id=None, initial_data={}):
-        super().__init__(component_id, initial_data)
+class Button(ModelComponent):
 
     @property
-    def button_name(self):
+    def buttonName(self):
         return self.properties.get('buttonName', None)
 
     @property

@@ -1,6 +1,6 @@
-from . import ApexGroup, ApexObject, Column
+from . import ModelGroup, ModelComponent, Column
 
-class RegionLayout(ApexGroup):
+class RegionLayout(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -18,7 +18,7 @@ class RegionLayout(ApexGroup):
         return self.properties.get('startNewRow', None)
     
 
-class RegionAppearance(ApexGroup):
+class RegionAppearance(ModelGroup):
     @property
     def template(self):
         return self.properties.get('template', None)
@@ -40,25 +40,25 @@ class RegionAppearance(ApexGroup):
         return self.properties.get('renderComponents', None)
     
 
-class RegionGenAI(ApexGroup):
+class RegionGenAI(ModelGroup):
     @property
     def naturalLanguageSupport(self):
         return self.properties.get('naturalLanguageSupport', None)
     
     
-class RegionActionsMenu(ApexGroup):
+class RegionActionsMenu(ModelGroup):
     @property
     def savePublicReport(self):
         return self.properties.get('savePublicReport', None)
     
 
-class RegionDownload(ApexGroup):
+class RegionDownload(ModelGroup):
     @property
     def formats(self):
         return self.properties.get('formats', None)
     
 
-class RegionTitle(ApexGroup):
+class RegionTitle(ModelGroup):
     @property
     def title(self):
         return self.properties.get('title', None)
@@ -81,7 +81,7 @@ class RegionTitle(ApexGroup):
     
     
     
-class RegionSource(ApexGroup):
+class RegionSource(ModelGroup):
     @property
     def list(self):
         return self.properties.get('list', None)
@@ -116,11 +116,11 @@ class RegionSource(ApexGroup):
     
     
 
-class RegionAdvanced(ApexGroup):
+class RegionAdvanced(ModelGroup):
     pass
 
 
-class RegionComponentAppearance(ApexGroup):
+class RegionComponentAppearance(ModelGroup):
     @property
     def display(self):
         return self.properties.get('display', None)
@@ -162,16 +162,16 @@ class RegionComponentAppearance(ApexGroup):
         return self.properties.get('fixedRowHeight', None)
 
 
-class RegionImage(ApexGroup):
+class RegionImage(ModelGroup):
     pass
 
-class RegionChart(ApexGroup):
+class RegionChart(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
 
 
-class RegionChartLayout(ApexGroup):
+class RegionChartLayout(ModelGroup):
     @property
     def maxWidth(self):
         return self.properties.get('maxWidth', None)
@@ -181,7 +181,7 @@ class RegionChartLayout(ApexGroup):
         return self.properties.get('height', None)
 
 
-class RegionLegend(ApexGroup):
+class RegionLegend(ModelGroup):
     @property
     def show(self):
         return self.properties.get('show', None)
@@ -223,7 +223,7 @@ class RegionLegend(ApexGroup):
         return self.properties.get('fontSize', None)
         
 
-class RegionSettings(ApexGroup):
+class RegionSettings(ModelGroup):
     @property
     def timeAxisType(self):
         return self.properties.get('timeAxisType', None)
@@ -270,13 +270,13 @@ class RegionSettings(ApexGroup):
     
     
     
-class RegionPluginAvatar(ApexGroup):
+class RegionPluginAvatar(ModelGroup):
     @property
     def icon(self):
         return self.properties.get('icon', None)
 
 
-class RegionPluginBadge(ApexGroup):
+class RegionPluginBadge(ModelGroup):
     @property
     def label(self):
         return self.properties.get('label', None)
@@ -291,7 +291,7 @@ class RegionPluginBadge(ApexGroup):
         return self.properties.get('columnWidth', None)
 
 
-class RegionPagination(ApexGroup):
+class RegionPagination(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -325,7 +325,7 @@ class RegionPagination(ApexGroup):
         return self.properties.get('initialEntitiesCount', None)
     
 
-class RegionAccessibility(ApexGroup):
+class RegionAccessibility(ModelGroup):
     @property
     def useLandmark(self):
         return self.properties.get('useLandmark', None)
@@ -337,7 +337,7 @@ class RegionAccessibility(ApexGroup):
         return self.properties.get('landmarkLabel', None)
 
 
-class RegionReportLayout(ApexGroup):
+class RegionReportLayout(ModelGroup):
     @property
     def numberOfRowsType(self):
         return self.properties.get('numberOfRowsType', None)
@@ -349,7 +349,7 @@ class RegionReportLayout(ApexGroup):
         return self.properties.get('item', None)
 
 
-class RegionPerformance(ApexGroup):
+class RegionPerformance(ModelGroup):
     @property
     def maxRowsToProcess(self):
         return self.properties.get('maxRowsToProcess', None)
@@ -359,7 +359,7 @@ class RegionPerformance(ApexGroup):
         return self.properties.get('lazyLoading', None)
 
 
-class RegionMessages(ApexGroup):
+class RegionMessages(ModelGroup):
     @property
     def whenNoDataFound(self):
         return self.properties.get('whenNoDataFound', None)
@@ -373,7 +373,7 @@ class RegionMessages(ApexGroup):
         return self.properties.get('noDataFoundIcon', None)
 
 
-class RegionComponentAdvanced(ApexGroup):
+class RegionComponentAdvanced(ModelGroup):
     @property
     def stripHtml(self):
         return self.properties.get('stripHtml', None)
@@ -402,7 +402,7 @@ class RegionComponentAdvanced(ApexGroup):
     def maxRowsPerPageInSelector(self):
         return self.properties.get('maxRowsPerPageInSelector', None)
 
-class RegionServerSideCondition(ApexGroup):
+class RegionServerSideCondition(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -415,7 +415,7 @@ class RegionServerSideCondition(ApexGroup):
     def sqlExpression(self):
         return self.properties.get('sqlExpression', None)
 
-class RegionEntityTitle(ApexGroup):
+class RegionEntityTitle(ModelGroup):
     @property
     def singular(self):
         return self.properties.get('singular', None)
@@ -425,7 +425,7 @@ class RegionEntityTitle(ApexGroup):
         return self.properties.get('plural', None)
     
 
-class RegionPage(ApexGroup):
+class RegionPage(ModelGroup):
     @property
     def borderWidth(self):
         return self.properties.get('borderWidth', None)
@@ -435,12 +435,12 @@ class RegionPage(ApexGroup):
         return self.properties.get('borderColor', None)
 
 
-class RegionPageHeader(ApexGroup):
+class RegionPageHeader(ModelGroup):
     @property
     def pageHeaderText(self):
         return self.properties.get('pageHeaderText', None)
     
-class RegionSecurity(ApexGroup):
+class RegionSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
@@ -450,7 +450,7 @@ class RegionSecurity(ApexGroup):
         return self.properties.get('escapeSpecialChars', None)
 
 
-class RegionToolbar(ApexGroup):
+class RegionToolbar(ModelGroup):
     @property
     def controls(self):
         return self.properties.get('controls', None)
@@ -463,19 +463,19 @@ class RegionToolbar(ApexGroup):
     def addButtonLabel(self):
         return self.properties.get('addButtonLabel', None)
     
-class RegionHeading(ApexGroup):
+class RegionHeading(ModelGroup):
     @property
     def fixedTo(self):
         return self.properties.get('fixedTo', None)
     
 
-class RegionConfig(ApexGroup):
+class RegionConfig(ModelGroup):
     @property
     def buildOption(self):
         return self.properties.get('buildOption', None)
     
 
-class Region(ApexObject):
+class Region(ModelComponent):
     # direct
 
     @property

@@ -1,12 +1,12 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class SavedReportDescription(ApexGroup):
+class SavedReportDescription(ModelGroup):
     @property
     def description(self):
         return self.properties.get('description', None)
     
-class SavedReportView(ApexGroup):
+class SavedReportView(ModelGroup):
     @property
     def chart(self):
         return self.properties.get('chart', None)
@@ -36,7 +36,7 @@ class SavedReportView(ApexGroup):
         return self.properties.get('settingsAreaExpanded', None)
     
     
-class SavedReportSingleRowView(ApexGroup):
+class SavedReportSingleRowView(ModelGroup):
     @property
     def excludeNullValues(self):
         return self.properties.get('excludeNullValues', None)
@@ -46,7 +46,7 @@ class SavedReportSingleRowView(ApexGroup):
         return self.properties.get('displayedColumns', None)
     
 
-class SavedReport(ApexObject):
+class SavedReport(ModelComponent):
 
     # Properties
 

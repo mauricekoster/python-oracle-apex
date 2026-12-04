@@ -1,6 +1,6 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class BranchExecution(ApexGroup):
+class BranchExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -11,19 +11,19 @@ class BranchExecution(ApexGroup):
     
     
 
-class BranchBehavior(ApexGroup):
+class BranchBehavior(ModelGroup):
     @property
     def target(self):
         return self.properties.get('target', None)
 
 
-class BranchServerSideCondition(ApexGroup):
+class BranchServerSideCondition(ModelGroup):
     @property
     def whenButtonPressed(self):
         return self.properties.get('whenButtonPressed', None)
     
 
-class Branch(ApexObject):
+class Branch(ModelComponent):
     # Properties
     @property
     def name(self):

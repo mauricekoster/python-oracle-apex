@@ -1,6 +1,6 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class AxisValue(ApexGroup):
+class AxisValue(ModelGroup):
     @property
     def min(self):
         return self.properties.get('min', None)
@@ -42,7 +42,7 @@ class AxisValue(ApexGroup):
         return self.properties.get('step', None)
     
 
-class AxisMinorTicks(ApexGroup):
+class AxisMinorTicks(ModelGroup):
     @property
     def show(self):
         return self.properties.get('show', None)
@@ -54,7 +54,7 @@ class AxisMinorTicks(ApexGroup):
     
 
 
-class Axis(ApexObject):
+class Axis(ModelComponent):
     @property
     def name(self):
         return self.properties.get('name', None)

@@ -1,7 +1,7 @@
 from pathlib import Path
 import yaml
 
-from apexparser.objects import *
+from ..objects import *
 
 from . import make_page, make_breadcrumb
 

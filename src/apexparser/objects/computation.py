@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class ComputationExecution(ApexGroup):
+class ComputationExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -10,18 +10,18 @@ class ComputationExecution(ApexGroup):
         return self.properties.get('point', None)
 
 
-class ComputationComputation(ApexGroup):
+class ComputationComputation(ModelGroup):
     @property
     def sqlQuery(self):
         return self.properties.get('sqlQuery', None)
 
-class ComputationSecurity(ApexGroup):
+class ComputationSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
     
 
-class ComputationServerSideCondition(ApexGroup):
+class ComputationServerSideCondition(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -31,7 +31,7 @@ class ComputationServerSideCondition(ApexGroup):
         return self.properties.get('item', None)
     
 
-class Computation(ApexObject):
+class Computation(ModelComponent):
     # Properties
     
     @property

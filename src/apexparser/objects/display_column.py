@@ -1,11 +1,11 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class DisplayColumnIdentification(ApexGroup):
+class DisplayColumnIdentification(ModelGroup):
     @property
     def column(self):
         return self.properties.get('column', None)
 
-class DisplayColumnLayout(ApexGroup):
+class DisplayColumnLayout(ModelGroup):
     @property
     def show(self):
         return self.properties.get('show', None)
@@ -23,7 +23,7 @@ class DisplayColumnLayout(ApexGroup):
         return self.properties.get('sequence', None)
     
 
-class DisplayColumn(ApexObject):
+class DisplayColumn(ModelComponent):
     # Properties
     @property
     def sequence(self):

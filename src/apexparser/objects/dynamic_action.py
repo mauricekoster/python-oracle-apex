@@ -1,19 +1,19 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class DynamicActionExecution(ApexGroup):
+class DynamicActionExecution(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
 
 
-class DynamicActionSecurity(ApexGroup):
+class DynamicActionSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
     
 
-class DynamicActionWhen(ApexGroup):
+class DynamicActionWhen(ModelGroup):
     @property
     def event(self):
         return self.properties.get('event', None)
@@ -60,11 +60,11 @@ class DynamicActionWhen(ApexGroup):
     
     
 
-class DynamicActionClientSideCondition(ApexGroup):
+class DynamicActionClientSideCondition(ModelGroup):
     pass
 
 
-class DynamicAction(ApexObject):
+class DynamicAction(ModelComponent):
     @property
     def name(self):
         return self.properties.get('name', None)

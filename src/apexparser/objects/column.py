@@ -1,7 +1,7 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class ColumnHeading(ApexGroup):
+class ColumnHeading(ModelGroup):
     @property
     def heading(self):
         return self.properties.get('heading', None)
@@ -15,7 +15,7 @@ class ColumnHeading(ApexGroup):
         return self.properties.get('alternativeLabel', None)
 
 
-class ColumnLayout(ApexGroup):
+class ColumnLayout(ModelGroup):
     @property
     def sequence(self):
         return self.properties.get('sequence', None)
@@ -27,7 +27,7 @@ class ColumnLayout(ApexGroup):
         return self.properties.get('group', None)
 
 
-class ColumnAppearance(ApexGroup):
+class ColumnAppearance(ModelGroup):
     @property
     def cssClasses(self):
         return self.properties.get('cssClasses', None)
@@ -73,7 +73,7 @@ class ColumnAppearance(ApexGroup):
         return self.properties.get('group', None)
 
 
-class ColumnSource(ApexGroup):
+class ColumnSource(ModelGroup):
     @property
     def type(self):
         return self.properties.get('type', None)
@@ -107,7 +107,7 @@ class ColumnSource(ApexGroup):
         return self.properties.get('timezoneAware', None)
 
 
-class ColumnSorting(ApexGroup):
+class ColumnSorting(ModelGroup):
     @property
     def defaultSequence(self):
         return self.properties.get('defaultSequence', None)
@@ -119,7 +119,7 @@ class ColumnSorting(ApexGroup):
         return self.properties.get('sortable', None)
 
 
-class ColumnLink(ApexGroup):
+class ColumnLink(ModelGroup):
     @property
     def target(self):
         return self.properties.get('target', None)
@@ -131,7 +131,7 @@ class ColumnLink(ApexGroup):
         return self.properties.get('linkAttributes', None)
 
 
-class ColumnAdvanced(ApexGroup):
+class ColumnAdvanced(ModelGroup):
     @property
     def htmlDomId(self):
         return self.properties.get('htmlDomId', None)
@@ -157,7 +157,7 @@ class ColumnAdvanced(ApexGroup):
         return self.properties.get('cellWidth', None)
     
 
-class ColumnExportPrinting(ApexGroup):
+class ColumnExportPrinting(ModelGroup):
     @property
     def includeInExportPrint(self):
         return self.properties.get('includeInExportPrint', None)
@@ -167,7 +167,7 @@ class ColumnExportPrinting(ApexGroup):
         return self.properties.get('printWidth', None)
 
 
-class ColumnColumnFilter(ApexGroup):
+class ColumnColumnFilter(ModelGroup):
     @property
     def lovType(self):
         return self.properties.get('lovType', None)
@@ -177,7 +177,7 @@ class ColumnColumnFilter(ApexGroup):
         return self.properties.get('performanceImpactingOperators', None)
     
     
-class ColumnLink(ApexGroup):
+class ColumnLink(ModelGroup):
     @property
     def target(self):
         return self.properties.get('target', None)
@@ -191,13 +191,13 @@ class ColumnLink(ApexGroup):
         return self.properties.get('linkAttributes', None)
     
 
-class ColumnColumnFormatting(ApexGroup):
+class ColumnColumnFormatting(ModelGroup):
     @property
     def htmlExpression(self):
         return self.properties.get('htmlExpression', None)
     
 
-class ColumnSecurity(ApexGroup):
+class ColumnSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
         return self.properties.get('authorizationScheme', None)
@@ -207,7 +207,7 @@ class ColumnSecurity(ApexGroup):
         return self.properties.get('escapeSpecialChars', None)
 
 
-class ColumnValidation(ApexGroup):
+class ColumnValidation(ModelGroup):
     @property
     def valueRequired(self):
         return self.properties.get('valueRequired', None)
@@ -217,7 +217,7 @@ class ColumnValidation(ApexGroup):
         return self.properties.get('maxLength', None)
     
 
-class ColumnGenAI(ApexGroup):
+class ColumnGenAI(ModelGroup):
     @property
     def columnContext(self):
         return self.properties.get('columnContext', None)
@@ -230,13 +230,13 @@ class ColumnGenAI(ApexGroup):
     def sqlQuery(self):
         return self.properties.get('sqlQuery', None)
     
-class ColumnEnableUsersTo(ApexGroup):
+class ColumnEnableUsersTo(ModelGroup):
     @property
     def pivot(self):
         return self.properties.get('pivot', None)
     
 
-class Column(ApexObject):
+class Column(ModelComponent):
     
     # Properties
 
