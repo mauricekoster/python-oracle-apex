@@ -3,46 +3,46 @@ from . import ModelGroup, ModelComponent
 class MenuLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
 
 class MenuBehavior(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def target(self):
-        return self.properties.get('target', None)
+        return self.get('target')
     
     @property
     def targetUrl(self):
-        return self.properties.get('targetUrl', None)
+        return self.get('targetUrl')
     
     @property
     def linkAttributes(self):
-        return self.properties.get('linkAttributes', None)
+        return self.get('linkAttributes')
 
     
 class MenuAppearance(ModelGroup):
     @property
     def icon(self):
-        return self.properties.get('icon', None)
+        return self.get('icon')
     
 
 class Menu(ModelComponent):
     # Properties
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
     
     @property
     def parentMenu(self):
-        return self.properties.get('parentMenu', None)
+        return self.get('parentMenu')
     
     
     # Groups

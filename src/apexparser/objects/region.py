@@ -3,117 +3,115 @@ from . import ModelGroup, ModelComponent, Column
 class RegionLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
     @property
     def parentRegion(self):
-        return self.properties.get('parentRegion', None)
+        return self.get('parentRegion')
 
     @property
     def slot(self):
-        return self.properties.get('slot', None)
+        return self.get('slot')
 
     @property
     def startNewRow(self):
-        return self.properties.get('startNewRow', None)
+        return self.get('startNewRow')
     
 
 class RegionAppearance(ModelGroup):
     @property
     def template(self):
-        return self.properties.get('template', None)
+        return self.get('template')
     
     @property
     def templateOptions(self):
-        return self.properties.get('templateOptions', None)
+        return self.get_as_list('templateOptions')
     
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
     
     @property
     def icon(self):
-        return self.properties.get('icon', None)
+        return self.get('icon')
     
     @property
     def renderComponents(self):
-        return self.properties.get('renderComponents', None)
+        return self.get('renderComponents')
     
 
 class RegionGenAI(ModelGroup):
     @property
     def naturalLanguageSupport(self):
-        return self.properties.get('naturalLanguageSupport', None)
+        return self.get('naturalLanguageSupport')
     
     
 class RegionActionsMenu(ModelGroup):
     @property
     def savePublicReport(self):
-        return self.properties.get('savePublicReport', None)
+        return self.get('savePublicReport')
     
 
 class RegionDownload(ModelGroup):
     @property
     def formats(self):
-        return self.properties.get('formats', None)
+        return self.get_as_list('formats')
     
 
 class RegionTitle(ModelGroup):
     @property
     def title(self):
-        return self.properties.get('title', None)
+        return self.get('title')
 
     @property
     def advancedFormatting(self):
-        return self.properties.get('advancedFormatting', None)
+        return self.get('advancedFormatting')
 
     @property
     def column(self):
-        return self.properties.get('column', None)
+        return self.get('column')
 
     @property
     def htmlExpression(self):
-        return self.properties.get('htmlExpression', None)
+        return self.get('htmlExpression')
     
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
-    
+        return self.get_as_list('cssClasses')
     
     
 class RegionSource(ModelGroup):
     @property
     def list(self):
-        return self.properties.get('list', None)
+        return self.get('list')
     
     @property
     def breadcrumb(self):
-        return self.properties.get('breadcrumb', None)
+        return self.get('breadcrumb')
     
     @property
     def filteredRegion(self):
-        return self.properties.get('filteredRegion', None)
+        return self.get('filteredRegion')
     
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
     
     @property
     def plsqlFunctionBody(self):
-        return self.properties.get('plsqlFunctionBody', None)
+        return self.get('plsqlFunctionBody')
 
     @property
     def location(self):
-        return self.properties.get('location', None)
+        return self.get('location')
     
     @property
     def htmlCode(self):
-        return self.properties.get('htmlCode', None)
-    
+        return self.get('htmlCode')
     
 
 class RegionAdvanced(ModelGroup):
@@ -123,43 +121,43 @@ class RegionAdvanced(ModelGroup):
 class RegionComponentAppearance(ModelGroup):
     @property
     def display(self):
-        return self.properties.get('display', None)
+        return self.get('display')
     @property
     def layout(self):
-        return self.properties.get('layout', None)
+        return self.get('layout')
     @property
     def gridColumns(self):
-        return self.properties.get('gridColumns', None)
+        return self.get('gridColumns')
     @property
     def listTemplate(self):
-        return self.properties.get('listTemplate', None)
+        return self.get('listTemplate')
     @property
     def breadcrumbTemplate(self):
-        return self.properties.get('breadcrumbTemplate', None)
+        return self.get('breadcrumbTemplate')
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
     @property
     def templateOptions(self):
-        return self.properties.get('templateOptions', None)
+        return self.get_as_list('templateOptions')
     @property
     def templateType(self):
-        return self.properties.get('templateType', None)
+        return self.get('templateType')
     @property
     def template(self):
-        return self.properties.get('template', None)
+        return self.get('template')
     @property
     def customAttributes(self):
-        return self.properties.get('customAttributes', None)
+        return self.get('customAttributes')
     @property
     def showNullValuesAs(self):
-        return self.properties.get('showNullValuesAs', None)
+        return self.get('showNullValuesAs')
     @property
     def selectFirstRow(self):
-        return self.properties.get('selectFirstRow', None)
+        return self.get('selectFirstRow')
     @property
     def fixedRowHeight(self):
-        return self.properties.get('fixedRowHeight', None)
+        return self.get('fixedRowHeight')
 
 
 class RegionImage(ModelGroup):
@@ -168,311 +166,314 @@ class RegionImage(ModelGroup):
 class RegionChart(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
 
 class RegionChartLayout(ModelGroup):
     @property
     def maxWidth(self):
-        return self.properties.get('maxWidth', None)
+        return self.get('maxWidth')
     
     @property
     def height(self):
-        return self.properties.get('height', None)
+        return self.get('height')
 
 
 class RegionLegend(ModelGroup):
     @property
     def show(self):
-        return self.properties.get('show', None)
+        return self.get('show')
     
     @property
     def title(self):
-        return self.properties.get('title', None)
+        return self.get('title')
     
     @property
     def selector(self):
-        return self.properties.get('selector', None)
+        return self.get('selector')
     
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
     
     @property
     def fontColor(self):
-        return self.properties.get('fontColor', None)
+        return self.get('fontColor')
     
     @property
     def position(self):
-        return self.properties.get('position', None)
+        return self.get('position')
     
     @property
     def hideAndShowBehavior(self):
-        return self.properties.get('hideAndShowBehavior', None)
+        return self.get('hideAndShowBehavior')
     
     @property
     def fontFamily(self):
-        return self.properties.get('fontFamily', None)
+        return self.get('fontFamily')
     
     @property
     def fontStyle(self):
-        return self.properties.get('fontStyle', None)
+        return self.get('fontStyle')
     
     @property
     def fontSize(self):
-        return self.properties.get('fontSize', None)
+        return self.get('fontSize')
         
 
 class RegionSettings(ModelGroup):
     @property
     def timeAxisType(self):
-        return self.properties.get('timeAxisType', None)
+        return self.get('timeAxisType')
     
     @property
     def zoomAndScroll(self):
-        return self.properties.get('zoomAndScroll', None)
+        return self.get('zoomAndScroll')
 
     @property
     def overline(self):
-        return self.properties.get('overline', None)
+        return self.get('overline')
         
     @property
     def outputAs(self):
-        return self.properties.get('outputAs', None)
+        return self.get('outputAs')
 
     @property
     def displayColumn(self):
-        return self.properties.get('displayColumn', None)
+        return self.get('displayColumn')
     
     @property
     def startDateColumn(self):
-        return self.properties.get('startDateColumn', None)
+        return self.get('startDateColumn')
     
     @property
     def additionalCalendarViews(self):
-        return self.properties.get('additionalCalendarViews', None)
+        return self.get('additionalCalendarViews')
     
     @property
     def maxEventsDay(self):
-        return self.properties.get('maxEventsDay', None)
+        return self.get('maxEventsDay')
 
     @property
     def export(self):
-        return self.properties.get('export', None)
+        return self.get('export')
 
     @property
     def supplementalInfo(self):
-        return self.properties.get('supplementalInfo', None)
+        return self.get('supplementalInfo')
     
     @property
     def viewEditLink(self):
-        return self.properties.get('viewEditLink', None)
-    
+        return self.get('viewEditLink')
     
     
 class RegionPluginAvatar(ModelGroup):
     @property
     def icon(self):
-        return self.properties.get('icon', None)
+        return self.get('icon')
 
 
 class RegionPluginBadge(ModelGroup):
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
     @property
     def value(self):
-        return self.properties.get('value', None)
+        return self.get('value')
     @property
     def state(self):
-        return self.properties.get('state', None)
+        return self.get('state')
     @property
     def columnWidth(self):
-        return self.properties.get('columnWidth', None)
+        return self.get('columnWidth')
 
 
 class RegionPagination(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def displayPosition(self):
-        return self.properties.get('displayPosition', None)
+        return self.get('displayPosition')
     
     @property
     def partialPageRefresh(self):
-        return self.properties.get('partialPageRefresh', None)
+        return self.get('partialPageRefresh')
     
     @property
     def showTotalCount(self):
-        return self.properties.get('showTotalCount', None)
+        return self.get('showTotalCount')
     
     @property
     def maxRowsToDisplay(self):
-        return self.properties.get('maxRowsToDisplay', None)
+        return self.get('maxRowsToDisplay')
     
     @property
     def cardsPerPage(self):
-        return self.properties.get('cardsPerPage', None)
+        return self.get('cardsPerPage')
     
     @property
     def entitiesPerPage(self):
-        return self.properties.get('entitiesPerPage', None)
+        return self.get('entitiesPerPage')
 
     @property
     def initialEntitiesCount(self):
-        return self.properties.get('initialEntitiesCount', None)
+        return self.get('initialEntitiesCount')
     
 
 class RegionAccessibility(ModelGroup):
     @property
     def useLandmark(self):
-        return self.properties.get('useLandmark', None)
+        return self.get('useLandmark')
     @property
     def landmarkType(self):
-        return self.properties.get('landmarkType', None)
+        return self.get('landmarkType')
     @property
     def landmarkLabel(self):
-        return self.properties.get('landmarkLabel', None)
+        return self.get('landmarkLabel')
 
 
 class RegionReportLayout(ModelGroup):
     @property
     def numberOfRowsType(self):
-        return self.properties.get('numberOfRowsType', None)
+        return self.get('numberOfRowsType')
     @property
     def numberOfRows(self):
-        return self.properties.get('numberOfRows', None)
+        return self.get('numberOfRows')
     @property
     def item(self):
-        return self.properties.get('item', None)
+        return self.get('item')
 
 
 class RegionPerformance(ModelGroup):
     @property
     def maxRowsToProcess(self):
-        return self.properties.get('maxRowsToProcess', None)
+        return self.get('maxRowsToProcess')
     
     @property
     def lazyLoading(self):
-        return self.properties.get('lazyLoading', None)
+        return self.get('lazyLoading')
 
 
 class RegionMessages(ModelGroup):
     @property
     def whenNoDataFound(self):
-        return self.properties.get('whenNoDataFound', None)
+        return self.get('whenNoDataFound')
     
     @property
     def whenMoreDataFound(self):
-        return self.properties.get('whenMoreDataFound', None)
+        return self.get('whenMoreDataFound')
     
     @property
     def noDataFoundIcon(self):
-        return self.properties.get('noDataFoundIcon', None)
+        return self.get('noDataFoundIcon')
 
 
 class RegionComponentAdvanced(ModelGroup):
     @property
     def stripHtml(self):
-        return self.properties.get('stripHtml', None)
+        return self.get('stripHtml')
     @property
     def sortNulls(self):
-        return self.properties.get('sortNulls', None)
+        return self.get('sortNulls')
     @property
     def customSvgStyles(self):
-        return self.properties.get('customSvgStyles', None)
+        return self.get('customSvgStyles')
     @property
     def oracleTextIndexColumn(self):
-        return self.properties.get('oracleTextIndexColumn', None)
+        return self.get('oracleTextIndexColumn')
     @property
     def emailFromAddress(self):
-        return self.properties.get('emailFromAddress', None)
+        return self.get('emailFromAddress')
     @property
     def initJavaScriptFunction(self):
-        return self.properties.get('initJavaScriptFunction', None)
+        return self.get('initJavaScriptFunction')
     @property
     def regionAlias(self):
-        return self.properties.get('regionAlias', None)
+        return self.get('regionAlias')
     @property
     def reportIdItem(self):
-        return self.properties.get('reportIdItem', None)
+        return self.get('reportIdItem')
     @property
     def maxRowsPerPageInSelector(self):
-        return self.properties.get('maxRowsPerPageInSelector', None)
+        return self.get('maxRowsPerPageInSelector')
+
 
 class RegionServerSideCondition(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def language(self):
-        return self.properties.get('language', None)
+        return self.get('language')
     
     @property
     def sqlExpression(self):
-        return self.properties.get('sqlExpression', None)
+        return self.get('sqlExpression')
+
 
 class RegionEntityTitle(ModelGroup):
     @property
     def singular(self):
-        return self.properties.get('singular', None)
+        return self.get('singular')
     
     @property
     def plural(self):
-        return self.properties.get('plural', None)
+        return self.get('plural')
     
 
 class RegionPage(ModelGroup):
     @property
     def borderWidth(self):
-        return self.properties.get('borderWidth', None)
+        return self.get('borderWidth')
     
     @property
     def borderColor(self):
-        return self.properties.get('borderColor', None)
+        return self.get('borderColor')
 
 
 class RegionPageHeader(ModelGroup):
     @property
     def pageHeaderText(self):
-        return self.properties.get('pageHeaderText', None)
+        return self.get('pageHeaderText')
+
     
 class RegionSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
-        return self.properties.get('authorizationScheme', None)
+        return self.get('authorizationScheme')
     
     @property
     def escapeSpecialChars(self):
-        return self.properties.get('escapeSpecialChars', None)
+        return self.get('escapeSpecialChars')
 
 
 class RegionToolbar(ModelGroup):
     @property
     def controls(self):
-        return self.properties.get('controls', None)
+        return self.get('controls')
 
     @property
     def show(self):
-        return self.properties.get('show', None)
+        return self.get('show')
     
     @property
     def addButtonLabel(self):
-        return self.properties.get('addButtonLabel', None)
+        return self.get('addButtonLabel')
+    
     
 class RegionHeading(ModelGroup):
     @property
     def fixedTo(self):
-        return self.properties.get('fixedTo', None)
+        return self.get('fixedTo')
     
 
 class RegionConfig(ModelGroup):
     @property
     def buildOption(self):
-        return self.properties.get('buildOption', None)
+        return self.get('buildOption')
     
 
 class Region(ModelComponent):
@@ -480,15 +481,15 @@ class Region(ModelComponent):
 
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
 
     @property
     def title(self):
-        return self.properties.get('title', None)
+        return self.get('title')
 
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     # group
 
@@ -609,6 +610,6 @@ class Region(ModelComponent):
 
     @property
     def columns(self) -> list[Column]:
-        return [x for x in self.children if isinstance(x, Column)]
+        return self.children.get('column', None)
 
     

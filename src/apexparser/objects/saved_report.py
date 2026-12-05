@@ -4,46 +4,47 @@ from . import ModelGroup, ModelComponent
 class SavedReportDescription(ModelGroup):
     @property
     def description(self):
-        return self.properties.get('description', None)
+        return self.get('description')
+
     
 class SavedReportView(ModelGroup):
     @property
     def chart(self):
-        return self.properties.get('chart', None)
+        return self.get('chart')
     
     @property
     def groupBy(self):
-        return self.properties.get('groupBy', None)
+        return self.get('groupBy')
     
     @property
     def pivot(self):
-        return self.properties.get('pivot', None)
+        return self.get('pivot')
     
     @property
     def default(self):
-        return self.properties.get('default', None)
+        return self.get('default')
 
     @property
     def rowsPerPage(self):
-        return self.properties.get('rowsPerPage', None)
+        return self.get('rowsPerPage')
     
     @property
     def stretchColumns(self):
-        return self.properties.get('stretchColumns', None)
+        return self.get('stretchColumns')
     
     @property
     def settingsAreaExpanded(self):
-        return self.properties.get('settingsAreaExpanded', None)
+        return self.get('settingsAreaExpanded')
     
     
 class SavedReportSingleRowView(ModelGroup):
     @property
     def excludeNullValues(self):
-        return self.properties.get('excludeNullValues', None)
+        return self.get('excludeNullValues')
     
     @property
     def displayedColumns(self):
-        return self.properties.get('displayedColumns', None)
+        return self.get('displayedColumns')
     
 
 class SavedReport(ModelComponent):
@@ -52,22 +53,21 @@ class SavedReport(ModelComponent):
 
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
     
     @property
     def visibility(self):
-        return self.properties.get('visibility', None)
+        return self.get('visibility')
     
     @property
     def staticId(self):
-        return self.properties.get('staticId', None)
+        return self.get('staticId')
     
     # Groups   
         
     @property
     def description(self) -> SavedReportDescription:
         return self.groups.get('description', None)
-    
     
     @property
     def view(self) -> SavedReportView:

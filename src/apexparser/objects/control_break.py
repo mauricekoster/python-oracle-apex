@@ -3,30 +3,30 @@ from . import ModelGroup, ModelComponent
 class ControlBreakAdvanced(ModelGroup):
     @property
     def enabled(self):
-        return self.properties.get('enabled', None)
+        return self.get('enabled')
     
 
 class ControlBreakLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
 
 class ControlBreakSort(ModelGroup):
     @property
     def direction(self):
-        return self.properties.get('direction', None)
+        return self.get('direction')
     
     @property
     def nulls(self):
-        return self.properties.get('nulls', None)
+        return self.get('nulls')
     
 
 class ControlBreak(ModelComponent):
     # Properties
     @property
     def column(self):
-        return self.properties.get('column', None)
+        return self.get('column')
     
     # Groups
     @property

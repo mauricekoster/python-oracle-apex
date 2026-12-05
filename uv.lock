@@ -237,16 +237,16 @@ wheels = [
 
 [[package]]
 name = "model-lang"
-version = "0.1.2"
+version = "0.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "invoke" },
     { name = "jinja2" },
     { name = "parsimonious" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6c/29/cb4bfd048c92ab0488b01749451f721b0055907d84c651503eeb87481092/model_lang-0.1.2.tar.gz", hash = "sha256:2571fec3bf7e277b3f16df27c482a02178521c80cf1bf4a8df3498a6d68549ce", size = 4001, upload-time = "2026-12-04T14:54:55.501Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/36/5e/e1ec14fd5922d4d385ee8d68cace6078f249248015d8cb0571f77222c49e/model_lang-0.1.3.tar.gz", hash = "sha256:17f09c186d37ba8fe90d43715e5b375ce81f97a0d10818a3d44c4c90aad12320", size = 4058, upload-time = "2026-12-05T10:06:22.312Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/49/06/2a8b83e2fae684f245d2f2a9668eb5f724019a39a4bb3f7236bfe0041cc0/model_lang-0.1.2-py3-none-any.whl", hash = "sha256:54bcbc488fa58a22ce58caf9ccffececefe619da9674dee24900ea768ae99c9b", size = 5532, upload-time = "2026-12-04T14:54:54.485Z" },
+    { url = "https://files.pythonhosted.org/packages/98/56/0dbd5deb08671e609b7333341482afda34e3902f39dc6d5a5247aec837d1/model_lang-0.1.3-py3-none-any.whl", hash = "sha256:7acdb773c44aa842245fb1667d3cc1d061faf69a5808ad62526bf5f9e78f9ca8", size = 5610, upload-time = "2026-12-05T10:06:21.429Z" },
 ]
 
 [[package]]
@@ -323,10 +323,7 @@ name = "python-oracle-apex"
 version = "0.0.6"
 source = { editable = "." }
 dependencies = [
-    { name = "invoke" },
-    { name = "jinja2" },
     { name = "model-lang" },
-    { name = "parsimonious" },
     { name = "pyyaml-pure" },
 ]
 
@@ -339,10 +336,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "invoke", specifier = ">=3.0.3" },
-    { name = "jinja2", specifier = ">=3.1.6" },
     { name = "model-lang", specifier = ">=0.1.0" },
-    { name = "parsimonious", specifier = ">=0.11.0" },
     { name = "pyyaml-pure", specifier = ">=0.1.0" },
 ]
 

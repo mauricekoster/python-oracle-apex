@@ -19,7 +19,7 @@ def make_button_layout(data):
     return ButtonLayout(d)
 
 def make_button(data):
-    b = Button(data['id'])
+    b = Button('button', data['id'])
     make_properties({
         'button-name': 'buttonName',
         'label': 'label'

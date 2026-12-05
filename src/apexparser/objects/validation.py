@@ -4,54 +4,56 @@ from . import ModelGroup, ModelComponent, Column
 class ValidationValidation(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def plsqlFunctionBody(self):
-        return self.properties.get('plsqlFunctionBody', None)
-    
+        return self.get('plsqlFunctionBody')
     
 
 class ValidationExecution(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
     
 class ValidationError(ModelGroup):
     @property
     def errorMessage(self):
-        return self.properties.get('errorMessage', None)
+        return self.get('errorMessage')
     
     @property
     def displayLocation(self):
-        return self.properties.get('displayLocation', None)
+        return self.get('displayLocation')
     
     @property
     def associatedItem(self):
-        return self.properties.get('associatedItem', None)
+        return self.get('associatedItem')
     
     @property
     def associatedColumn(self):
-        return self.properties.get('associatedColumn', None)
+        return self.get('associatedColumn')
 
 
 class ValidationServerSideCondition(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def value(self):
-        return self.properties.get('value', None)
-    
-    
+        return self.get('value')
 
 
 class Validation(ModelComponent):
+
+    # Properties
+
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
+
+    # Groups
     
     @property
     def execution(self) -> ValidationExecution:

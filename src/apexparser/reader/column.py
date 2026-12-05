@@ -11,7 +11,7 @@ def make_column_heading(heading):
     return ColumnHeading(d)
 
 def make_column(column):
-    c = Column(str(column['id']))
+    c = Column('column', str(column['id']))
     make_properties({
                     'column-name': 'columnName',
                     'type': 'type'

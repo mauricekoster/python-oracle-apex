@@ -7,119 +7,118 @@ class ProcessClear(ModelGroup):
 class ProcessExecution(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
     @property
     def point(self):
-        return self.properties.get('point', None)
+        return self.get('point')
 
     @property
     def runProcess(self):
-        return self.properties.get('runProcess', None)
+        return self.get('runProcess')
 
 
 class ProcessAdvanced(ModelGroup):
     @property
     def staticId(self):
-        return self.properties.get('staticId', None)
+        return self.get('staticId')
 
     @property
     def executionMappingIdentifier(self):
-        return self.properties.get('executionMappingIdentifier', None)
+        return self.get('executionMappingIdentifier')
 
 
 class ProcessSource(ModelGroup):
     @property
     def location(self):
-        return self.properties.get('location', None)
+        return self.get('location')
 
     @property
     def language(self):
-        return self.properties.get('language', None)
+        return self.get('language')
 
     @property
     def remoteServer(self):
-        return self.properties.get('remoteServer', None)
+        return self.get('remoteServer')
     
     @property
     def plsqlCode(self):
-        return self.properties.get('plsqlCode', None)
+        return self.get('plsqlCode')
 
     @property
     def tableName(self):
-        return self.properties.get('tableName', None)
+        return self.get('tableName')
     
     @property
     def pkColumn(self):
-        return self.properties.get('pkColumn', None)
+        return self.get('pkColumn')
     
     @property
     def pkItem(self):
-        return self.properties.get('pkItem', None)
+        return self.get('pkItem')
 
 
 class ProcessTarget(ModelGroup):
     @property
     def tableName(self):
-        return self.properties.get('tableName', None)
+        return self.get('tableName')
     
     @property
     def pkColumn(self):
-        return self.properties.get('pkColumn', None)
+        return self.get('pkColumn')
     
     @property
     def pkItem(self):
-        return self.properties.get('pkItem', None)
+        return self.get('pkItem')
     
     @property
     def returnKeyIntoItem(self):
-        return self.properties.get('returnKeyIntoItem', None)
+        return self.get('returnKeyIntoItem')
     
 
 class ProcessSuccessMessage(ModelGroup):
     @property
     def successMessage(self):
-        return self.properties.get('successMessage', None)
+        return self.get('successMessage')
 
 
 class ProcessError(ModelGroup):
     @property
     def errorMessage(self):
-        return self.properties.get('errorMessage', None)
+        return self.get('errorMessage')
     
     @property
     def displayLocation(self):
-        return self.properties.get('displayLocation', None)
+        return self.get('displayLocation')
 
 
 class ProcessServerSideCondition(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def value(self):
-        return self.properties.get('value', None)
+        return self.get('value')
 
     @property
     def whenButtonPressed(self):
-        return self.properties.get('whenButtonPressed', None)
+        return self.get('whenButtonPressed')
     
     @property
     def item(self):
-        return self.properties.get('item', None)
-    
+        return self.get('item')
     
 
 class Process(ModelComponent):
     # Properties
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
 
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     # Groups
     @property

@@ -3,71 +3,73 @@ from . import ModelGroup, ModelComponent
 class AxisValue(ModelGroup):
     @property
     def min(self):
-        return self.properties.get('min', None)
+        return self.get('min')
     
     @property
     def max(self):
-        return self.properties.get('max', None)
+        return self.get('max')
     
     @property
     def format(self):
-        return self.properties.get('format', None)
+        return self.get('format')
     
     @property
     def decimalPlaces(self):
-        return self.properties.get('decimalPlaces', None)
+        return self.get('decimalPlaces')
     
     @property
     def currency(self):
-        return self.properties.get('currency', None)
+        return self.get('currency')
     
     @property
     def pattern(self):
-        return self.properties.get('pattern', None)
+        return self.get('pattern')
     
     @property
     def formatScaling(self):
-        return self.properties.get('formatScaling', None)
+        return self.get('formatScaling')
     
     @property
     def baselineScaling(self):
-        return self.properties.get('baselineScaling', None)
+        return self.get('baselineScaling')
     
     @property
     def scale(self):
-        return self.properties.get('scale', None)
+        return self.get('scale')
     
     @property
     def step(self):
-        return self.properties.get('step', None)
+        return self.get('step')
     
 
 class AxisMinorTicks(ModelGroup):
     @property
     def show(self):
-        return self.properties.get('show', None)
+        return self.get('show')
     
     @property
     def step(self):
-        return self.properties.get('step', None)
+        return self.get('step')
     
-    
-
 
 class Axis(ModelComponent):
+    
+    # Properties
+
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
 
     @property
     def showAxis(self):
-        return self.properties.get('showAxis', None)
+        return self.get('showAxis')
     
     @property
     def title(self):
-        return self.properties.get('title', None)
+        return self.get('title')
     
-    
+    # Groups
+
     @property
     def value(self) -> AxisValue:
         return self.groups.get('value', None)

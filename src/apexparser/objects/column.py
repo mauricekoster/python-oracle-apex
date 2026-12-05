@@ -4,236 +4,236 @@ from . import ModelGroup, ModelComponent
 class ColumnHeading(ModelGroup):
     @property
     def heading(self):
-        return self.properties.get('heading', None)
+        return self.get('heading')
     
     @property
     def alignment(self):
-        return self.properties.get('alignment', None)
+        return self.get('alignment')
 
     @property
     def alternativeLabel(self):
-        return self.properties.get('alternativeLabel', None)
+        return self.get('alternativeLabel')
 
 
 class ColumnLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     @property
     def columnAlignment(self):
-        return self.properties.get('columnAlignment', None)
+        return self.get('columnAlignment')
     @property
     def group(self):
-        return self.properties.get('group', None)
+        return self.get('group')
 
 
 class ColumnAppearance(ModelGroup):
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
 
     @property
     def formatMask(self):
-        return self.properties.get('formatMask', None)
+        return self.get('formatMask')
 
     @property
     def backgroundColor(self):
-        return self.properties.get('backgroundColor', None)
+        return self.get('backgroundColor')
 
     @property
     def foregroundColor(self):
-        return self.properties.get('foregroundColor', None)
+        return self.get('foregroundColor')
 
     @property
     def barWidth(self):
-        return self.properties.get('barWidth', None)
+        return self.get('barWidth')
 
     @property
     def width(self):
-        return self.properties.get('width', None)
+        return self.get('width')
 
     @property
     def height(self):
-        return self.properties.get('height', None)
+        return self.get('height')
 
     @property
     def template(self):
-        return self.properties.get('template', None)
+        return self.get('template')
 
     @property
     def viewFileAs(self):
-        return self.properties.get('viewFileAs', None)
+        return self.get('viewFileAs')
 
     @property
     def downloadText(self):
-        return self.properties.get('downloadText', None)
+        return self.get('downloadText')
 
     @property
     def group(self):
-        return self.properties.get('group', None)
+        return self.get('group')
 
 
 class ColumnSource(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def databaseColumn(self):
-        return self.properties.get('databaseColumn', None)
+        return self.get('databaseColumn')
     
     @property
     def sqlExpression(self):
-        return self.properties.get('sqlExpression', None)
+        return self.get('sqlExpression')
     
     @property
     def primaryKey(self):
-        return self.properties.get('primaryKey', None)
+        return self.get('primaryKey')
 
     @property
     def dataType(self):
-        return self.properties.get('dataType', None)
+        return self.get('dataType')
 
     @property
     def availableOnClient(self):
-        return self.properties.get('availableOnClient', None)
+        return self.get('availableOnClient')
 
     @property
     def valueProtected(self):
-        return self.properties.get('valueProtected', None)
+        return self.get('valueProtected')
 
     @property
     def timezoneAware(self):
-        return self.properties.get('timezoneAware', None)
+        return self.get('timezoneAware')
 
 
 class ColumnSorting(ModelGroup):
     @property
     def defaultSequence(self):
-        return self.properties.get('defaultSequence', None)
+        return self.get('defaultSequence')
     @property
     def direction(self):
-        return self.properties.get('direction', None)
+        return self.get('direction')
     @property
     def sortable(self):
-        return self.properties.get('sortable', None)
+        return self.get('sortable')
 
 
 class ColumnLink(ModelGroup):
     @property
     def target(self):
-        return self.properties.get('target', None)
+        return self.get('target')
     @property
     def linkText(self):
-        return self.properties.get('linkText', None)
+        return self.get('linkText')
     @property
     def linkAttributes(self):
-        return self.properties.get('linkAttributes', None)
+        return self.get('linkAttributes')
 
 
 class ColumnAdvanced(ModelGroup):
     @property
     def htmlDomId(self):
-        return self.properties.get('htmlDomId', None)
+        return self.get('htmlDomId')
     
     @property
     def endUserAlias(self):
-        return self.properties.get('endUserAlias', None)
+        return self.get('endUserAlias')
 
     @property
     def computeSum(self):
-        return self.properties.get('computeSum', None)
+        return self.get('computeSum')
     
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
     
     @property
     def customAttributes(self):
-        return self.properties.get('customAttributes', None)
+        return self.get_as_list('customAttributes')
     
     @property
     def cellWidth(self):
-        return self.properties.get('cellWidth', None)
+        return self.get('cellWidth')
     
 
 class ColumnExportPrinting(ModelGroup):
     @property
     def includeInExportPrint(self):
-        return self.properties.get('includeInExportPrint', None)
+        return self.get('includeInExportPrint')
     
     @property
     def printWidth(self):
-        return self.properties.get('printWidth', None)
+        return self.get('printWidth')
 
 
 class ColumnColumnFilter(ModelGroup):
     @property
     def lovType(self):
-        return self.properties.get('lovType', None)
+        return self.get('lovType')
     
     @property
     def performanceImpactingOperators(self):
-        return self.properties.get('performanceImpactingOperators', None)
+        return self.get('performanceImpactingOperators')
     
     
 class ColumnLink(ModelGroup):
     @property
     def target(self):
-        return self.properties.get('target', None)
+        return self.get('target')
     
     @property
     def linkText(self):
-        return self.properties.get('linkText', None)
+        return self.get('linkText')
     
     @property
     def linkAttributes(self):
-        return self.properties.get('linkAttributes', None)
+        return self.get_as_list('linkAttributes')
     
 
 class ColumnColumnFormatting(ModelGroup):
     @property
     def htmlExpression(self):
-        return self.properties.get('htmlExpression', None)
+        return self.get('htmlExpression')
     
 
 class ColumnSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
-        return self.properties.get('authorizationScheme', None)
+        return self.get('authorizationScheme')
     
     @property
     def escapeSpecialChars(self):
-        return self.properties.get('escapeSpecialChars', None)
+        return self.get('escapeSpecialChars')
 
 
 class ColumnValidation(ModelGroup):
     @property
     def valueRequired(self):
-        return self.properties.get('valueRequired', None)
+        return self.get('valueRequired')
     
     @property
     def maxLength(self):
-        return self.properties.get('maxLength', None)
+        return self.get('maxLength')
     
 
 class ColumnGenAI(ModelGroup):
     @property
     def columnContext(self):
-        return self.properties.get('columnContext', None)
+        return self.get('columnContext')
     
     @property
     def referenceDataType(self):
-        return self.properties.get('referenceDataType', None)
+        return self.get('referenceDataType')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
     
 class ColumnEnableUsersTo(ModelGroup):
     @property
     def pivot(self):
-        return self.properties.get('pivot', None)
+        return self.get('pivot')
     
 
 class Column(ModelComponent):
@@ -242,23 +242,23 @@ class Column(ModelComponent):
 
     @property
     def columnName(self):
-        return self.properties.get('columnName', None)
+        return self.get('columnName')
 
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
 
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     @property
     def reportColumnQueryId(self):
-        return self.properties.get('reportColumnQueryId', None)
+        return self.get('reportColumnQueryId')
 
     @property
     def derivedColumn(self):
-        return self.properties.get('derivedColumn', None)
+        return self.get('derivedColumn')
     
     # Groups
 

@@ -4,60 +4,59 @@ from . import ModelGroup, ModelComponent
 class DynamicActionExecution(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
 
 class DynamicActionSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
-        return self.properties.get('authorizationScheme', None)
+        return self.get('authorizationScheme')
     
 
 class DynamicActionWhen(ModelGroup):
     @property
     def event(self):
-        return self.properties.get('event', None)
+        return self.get('event')
     
     @property
     def customEvent(self):
-        return self.properties.get('customEvent', None)
+        return self.get('customEvent')
         
     @property
     def selectionType(self):
-        return self.properties.get('selectionType', None)
+        return self.get('selectionType')
 
     @property
     def region(self):
-        return self.properties.get('region', None)
+        return self.get('region')
     
     @property
     def interactiveGrid(self):
-        return self.properties.get('interactiveGrid', None)
+        return self.get('interactiveGrid')
     
     @property
     def columns(self):
-        return self.properties.get('columns', None)
+        return self.get('columns')
     
     @property
     def button(self):
-        return self.properties.get('button', None)
+        return self.get('button')
         
     @property
     def items(self):
-        return self.properties.get('items', None)
+        return self.get('items')
 
     @property
     def domObject(self):
-        return self.properties.get('domObject', None)
+        return self.get('domObject')
     
     @property
     def jquerySelector(self):
-        return self.properties.get('jquerySelector', None)
+        return self.get('jquerySelector')
     
     @property
     def javaScriptExpression(self):
-        return self.properties.get('javaScriptExpression', None)
-    
+        return self.get('javaScriptExpression')
     
 
 class DynamicActionClientSideCondition(ModelGroup):
@@ -65,17 +64,22 @@ class DynamicActionClientSideCondition(ModelGroup):
 
 
 class DynamicAction(ModelComponent):
+
+    # Properties
+    
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
+
+    # Groups
 
     @property
     def execution(self) -> DynamicActionExecution:
-        return self.groups.get('execution', DynamicActionExecution())
+        return self.groups.get('execution', None)
 
     @property
     def when(self) -> DynamicActionWhen:
-        return self.groups.get('when', DynamicActionWhen())
+        return self.groups.get('when', None)
 
     @property
     def security(self) -> DynamicActionSecurity:

@@ -237,26 +237,26 @@ class Page(ModelComponent):
 
     @property
     def regions(self) -> list[Region]:
-        return [x for x in self.children if isinstance(x, Region)]
+        return self.children.get('region', None)
     
     @property
-    def page_items(self):
-        return [x for x in self.children if isinstance(x, PageItem)]
+    def page_items(self) -> list[PageItem]:
+        return self.children.get('pageItem', None)
 
     @property
-    def buttons(self):
-        return [x for x in self.children if isinstance(x, Button)]
+    def buttons(self) -> list[Button]:
+        return self.children.get('button', None)
 
     @property
-    def dynamic_actions(self):
-        return [x for x in self.children if isinstance(x, DynamicAction)]
+    def dynamic_actions(self) -> list[DynamicAction]:
+        return self.children.get('dynamicAction', None)
 
     @property
-    def processes(self):
-        return [x for x in self.children if isinstance(x, Process)]
+    def processes(self) -> list[Process]:
+        return self.children.get('process', None)
 
 
-    def get_region(self, reference_or_name):
+    def get_region(self, reference_or_name) -> Region:
         regions = [x for x in self.regions 
                    if str(x.component_id)==str(reference_or_name[1:])
                    or x.name==reference_or_name

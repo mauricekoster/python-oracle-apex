@@ -38,6 +38,19 @@ def test_process_2(apex_parser):
         """)
 
 
+def test_process_advanced(apex_parser):
+    p : Process = apex_parser.parse(
+    """process clear-page-s-cache (
+        advanced {
+            staticId: ABCDEF
+            executionMappingIdentifier: 22202516004377822257
+        }
+    )
+""")
+    assert p.advanced.staticId == "ABCDEF"
+    assert p.advanced.executionMappingIdentifier == 22202516004377822257
+
+
 def test_process_clear(apex_parser):
 
     p = apex_parser.parse(
@@ -49,7 +62,23 @@ def test_process_clear(apex_parser):
     )
 """)
     assert isinstance(p, Process)
+
     
+def test_process_error(apex_parser):
+    p : Process = apex_parser.parse(
+    """process process-row-of-oow-demo-stores (
+        error {
+            errorMessage: #SQLERRM#
+            displayLocation: onErrorPage
+        }
+    )
+""")
+
+    assert isinstance(p, Process)
+
+    assert p.error.errorMessage == '#SQLERRM#'
+    assert p.error.displayLocation == 'onErrorPage'
+
 
 def test_process_execution(apex_parser):
     p : Process = apex_parser.parse(
@@ -66,18 +95,28 @@ def test_process_execution(apex_parser):
     assert p.execution.runProcess == "oncePerSessionOrWhenReset"
 
 
-def test_process_advanced(apex_parser):
+def test_process_server_side_condition(apex_parser):
     p : Process = apex_parser.parse(
-    """process clear-page-s-cache (
-        advanced {
-            staticId: ABCDEF
-            executionMappingIdentifier: 22202516004377822257
+    """process process-row-of-oow-demo-stores (
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+            whenButtonPressed: @delete
+            item: P7_STORE_ITEMS
         }
     )
 """)
-    assert p.advanced.staticId == "ABCDEF"
-    assert p.advanced.executionMappingIdentifier == "22202516004377822257"
 
+# TODO: serverSideCondition
+
+    assert isinstance(p, Process)
+    assert type(p.serverSideCondition) is ProcessServerSideCondition
+
+    assert p.serverSideCondition.type == 'requestIsContainedInValue'
+    assert p.serverSideCondition.value == 'CREATE,SAVE,DELETE'
+    assert p.serverSideCondition.whenButtonPressed == '@delete'
+    assert p.serverSideCondition.item == 'P7_STORE_ITEMS'
+                
 
 def test_process_source_0(apex_parser):
     p : Process = apex_parser.parse(
@@ -151,6 +190,20 @@ def test_process_source_3(apex_parser):
     assert p.source.pkItem == 'P7_ID'
 
 
+def test_process_success_message(apex_parser):
+    p : Process = apex_parser.parse(
+    """process process-row-of-oow-demo-stores (
+        successMessage {
+            successMessage: Action Processed.
+        }
+    )
+""")
+
+    assert isinstance(p, Process)
+
+    assert p.successMessage.successMessage == 'Action Processed.'
+
+
 def test_process_target(apex_parser):
     p : Process = apex_parser.parse(
     """process process-row-of-oow-demo-stores (
@@ -170,53 +223,3 @@ def test_process_target(apex_parser):
     assert p.target.tableName == 'OOW_DEMO_STORES'
 
 
-def test_process_success_message(apex_parser):
-    p : Process = apex_parser.parse(
-    """process process-row-of-oow-demo-stores (
-        successMessage {
-            successMessage: Action Processed.
-        }
-    )
-""")
-
-    assert isinstance(p, Process)
-
-    assert p.successMessage.successMessage == 'Action Processed.'
-
-
-def test_process_error(apex_parser):
-    p : Process = apex_parser.parse(
-    """process process-row-of-oow-demo-stores (
-        error {
-            errorMessage: #SQLERRM#
-            displayLocation: onErrorPage
-        }
-    )
-""")
-
-    assert isinstance(p, Process)
-
-    assert p.error.errorMessage == '#SQLERRM#'
-    assert p.error.displayLocation == 'onErrorPage'
-
-def test_process_server_side_condition(apex_parser):
-    p : Process = apex_parser.parse(
-    """process process-row-of-oow-demo-stores (
-        serverSideCondition {
-            type: requestIsContainedInValue
-            value: CREATE,SAVE,DELETE
-            whenButtonPressed: @delete
-            item: P7_STORE_ITEMS
-        }
-    )
-""")
-
-# TODO: serverSideCondition
-
-    assert isinstance(p, Process)
-
-    assert p.serverSideCondition.type == 'requestIsContainedInValue'
-    assert p.serverSideCondition.value == 'CREATE,SAVE,DELETE'
-    assert p.serverSideCondition.whenButtonPressed == '@delete'
-    assert p.serverSideCondition.item == 'P7_STORE_ITEMS'
-                

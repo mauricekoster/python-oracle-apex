@@ -4,33 +4,33 @@ from . import ModelGroup, ModelComponent
 class AggregateAdvanced(ModelGroup):
     @property
     def staticId(self):
-        return self.properties.get('staticId', None)
+        return self.get('staticId')
     
     @property
     def enabled(self):
-        return self.properties.get('enabled', None)
+        return self.get('enabled')
     
 
 class Aggregate(ModelComponent):
     @property
     def function(self):
-        return self.properties.get('function', None)
+        return self.get('function')
     
     @property
     def column(self):
-        return self.properties.get('column', None)
+        return self.get('column')
     
     @property
     def function(self):
-        return self.properties.get('function', None)
+        return self.get('function')
     
     @property
     def showGrandTotal(self):
-        return self.properties.get('showGrandTotal', None)
+        return self.get('showGrandTotal')
     
     @property
     def tooltip(self):
-        return self.properties.get('tooltip', None)
+        return self.get('tooltip')
     
     # Groups
     @property

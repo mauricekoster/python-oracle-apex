@@ -1,4 +1,4 @@
-from .entry_b import make_entry_b
+from .entry import make_entry_b
 from .column import make_column
 from .breadcrumb import make_breadcrumb
 from .button import make_button

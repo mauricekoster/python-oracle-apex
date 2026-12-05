@@ -4,31 +4,32 @@ from . import ModelGroup, ModelComponent
 class ComputationExecution(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     @property
     def point(self):
-        return self.properties.get('point', None)
+        return self.get('point')
 
 
 class ComputationComputation(ModelGroup):
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
+
 
 class ComputationSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
-        return self.properties.get('authorizationScheme', None)
+        return self.get('authorizationScheme')
     
 
 class ComputationServerSideCondition(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def item(self):
-        return self.properties.get('item', None)
+        return self.get('item')
     
 
 class Computation(ModelComponent):
@@ -36,7 +37,7 @@ class Computation(ModelComponent):
     
     @property
     def itemName(self):
-        return self.properties.get('itemName', None)
+        return self.get('itemName')
 
     # Groups
     
