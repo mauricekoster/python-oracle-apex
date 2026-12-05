@@ -20,7 +20,6 @@ def test_filter_properties(apex_parser):
 """)
 
     assert isinstance(f, Filter)
-    assert f.variant == 'filter'
 
     assert f.name == 'my-filter'
     assert f.type == 'checkboxGroup'
@@ -29,7 +28,6 @@ def test_filter_properties(apex_parser):
 def test_filter_label(apex_parser):
     f: Filter = apex_parser.parse(
 """filter C (
-        variant: filter
         
         label {
             label: Test
@@ -38,15 +36,12 @@ def test_filter_label(apex_parser):
 """)
 
     assert isinstance(f, Filter)
-    assert f.variant == 'filter'
-
     assert f.label.label == 'Test'
 
 
 def test_filter_layout(apex_parser):
     f: Filter = apex_parser.parse(
 """filter C (
-        variant: filter
         
         layout {
             sequence: 30
@@ -55,7 +50,6 @@ def test_filter_layout(apex_parser):
 """)
 
     assert isinstance(f, Filter)
-    assert f.variant == 'filter'
 
     assert f.layout.sequence == 30
 
@@ -63,7 +57,6 @@ def test_filter_layout(apex_parser):
 def test_filter_lov(apex_parser):
     f: Filter = apex_parser.parse(
 """filter C (
-        variant: filter
         
         lov {
             type: distinctValues
@@ -74,14 +67,12 @@ def test_filter_lov(apex_parser):
 # TODO: lov
 
     assert isinstance(f, Filter)
-    assert f.variant == 'filter'
 
     assert f.lov.type == 'distinctValues'
 
 def test_filter_suggestions(apex_parser):
     f: Filter = apex_parser.parse(
 """filter C (
-        variant: filter
         
         suggestions {
             type: dynamic
@@ -92,7 +83,6 @@ def test_filter_suggestions(apex_parser):
 # TODO: suggestions
 
     assert isinstance(f, Filter)
-    assert f.variant == 'filter'
 
     assert f.suggestions.type == 'dynamic'
 
@@ -100,7 +90,6 @@ def test_filter_suggestions(apex_parser):
 def test_filter_source(apex_parser):
     f: Filter = apex_parser.parse(
 """filter C (
-        variant: filter
         
         source {
             databaseColumn: STORE
@@ -111,6 +100,5 @@ def test_filter_source(apex_parser):
 # TODO: source
 
     assert isinstance(f, Filter)
-    assert f.variant == 'filter'
 
     assert f.source.databaseColumn == 'STORE'

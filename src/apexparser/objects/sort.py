@@ -1,29 +1,27 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class SortSort(ApexGroup):
+class SortSort(ModelGroup):
     @property
     def direction(self):
-        return self.properties.get('direction', None)
+        return self.get('direction')
     
     @property
     def nulls(self):
-        return self.properties.get('nulls', None)
+        return self.get('nulls')
     
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
-    
+        return self.get('sequence')
     
 
-
-class Sort(ApexObject):
+class Sort(ModelComponent):
 
     # Properties
 
     @property
     def column(self):
-        return self.properties.get('column', None)
+        return self.get('column')
 
     # Groups
     

@@ -1,146 +1,147 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class ActionAffectedElements(ApexGroup):
+class ActionAffectedElements(ModelGroup):
     @property
     def selectionType(self):
-        return self.properties.get('selectionType', None)
+        return self.get('selectionType')
     @property
     def region(self):
-        return self.properties.get('region', None)
+        return self.get('region')
     @property
     def columns(self):
-        return self.properties.get('columns', None)
+        return self.get_as_list('columns')
     @property
     def button(self):
-        return self.properties.get('button', None)
+        return self.get('button')
     @property
     def items(self):
-        return self.properties.get('items', None)
+        return self.get_as_list('items')
+    
     @property
     def domObject(self):
-        return self.properties.get('domObject', None)
+        return self.get('domObject')
     @property
     def jquerySelector(self):
-        return self.properties.get('jquerySelector', None)
+        return self.get('jquerySelector')
     @property
     def javaScriptExpression(self):
-        return self.properties.get('javaScriptExpression', None)
+        return self.get('javaScriptExpression')
     
 
-class ActionExecution(ApexGroup):
+class ActionExecution(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     @property
     def fireWhenEventResultIs(self):
-        return self.properties.get('fireWhenEventResultIs', None)
+        return self.get('fireWhenEventResultIs')
     @property
     def fireOnInit(self):
-        return self.properties.get('fireOnInit', None)
+        return self.get('fireOnInit')
     @property
     def stopExecutionOnError(self):
-        return self.properties.get('stopExecutionOnError', None)
+        return self.get('stopExecutionOnError')
     @property
     def waitForResult(self):
-        return self.properties.get('waitForResult', None)
+        return self.get('waitForResult')
 
 
-class ActionLayout(ApexGroup):
+class ActionLayout(ModelGroup):
     @property
     def position(self):
-        return self.properties.get('position', None)
+        return self.get('position')
 
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
     
-class ActionAppearance(ApexGroup):
+class ActionAppearance(ModelGroup):
     @property
     def icon(self):
-        return self.properties.get('icon', None)
+        return self.get('icon')
 
     @property
     def hot(self):
-        return self.properties.get('hot', None)
+        return self.get('hot')
 
     @property
     def displayType(self):
-        return self.properties.get('displayType', None)
+        return self.get('displayType')
 
     @property
     def showAsDisabled(self):
-        return self.properties.get('showAsDisabled', None)
+        return self.get('showAsDisabled')
 
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
 
     
-class ActionBehavior(ApexGroup):
+class ActionBehavior(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     @property
     def target(self) -> dict:
-        return self.properties.get('target', None)
+        return self.get('target')
 
     @property
     def targetUrl(self):
-        return self.properties.get('targetUrl', None)
+        return self.get('targetUrl')
 
     @property
     def linkAttributes(self):
-        return self.properties.get('linkAttributes', None)
+        return self.get('linkAttributes')
     
 
-class ActionSettings(ApexGroup):
+class ActionSettings(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
     @property
     def itemsToSubmit(self):
-        return self.properties.get('itemsToSubmit', None)
+        return self.get_as_list('itemsToSubmit')
     @property
     def plsqlCode(self):
-        return self.properties.get('plsqlCode', None)
+        return self.get('plsqlCode')
     
     @property
     def suppressChangeEvent(self):
-        return self.properties.get('suppressChangeEvent', None)
+        return self.get('suppressChangeEvent')
 
     @property
     def value(self):
-        return self.properties.get('value', None)
+        return self.get('value')
     
 
-class Action(ApexObject):
+class Action(ModelComponent):
 
     # Properties
 
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
     @property
     def action(self):
-        return self.properties.get('action', None)
+        return self.get('action')
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     @property
     def position(self):
-        return self.properties.get('position', None)
+        return self.get('position')
     @property
     def template(self):
-        return self.properties.get('template', None)
+        return self.get('template')
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
 
     # Groups
 

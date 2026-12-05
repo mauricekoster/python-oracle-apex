@@ -138,7 +138,7 @@ def test_page_item_layout(apex_parser):
     assert p.layout.region == '@store'  
     assert p.layout.slot == 'regionBody'
     assert p.layout.startNewRow == False
-    assert p.layout.labelColumnSpan == '0'
+    assert p.layout.labelColumnSpan == 0
 
  
 def test_page_item_lov(apex_parser):
@@ -244,4 +244,4 @@ def test_page_item_source(apex_parser):
     assert p.source.used == 'always'
     assert p.source.sqlQuery == '```sql\n```'
     assert p.source.plsqlFunctionBody == '```plsql\n```'
-    assert p.source.staticValue == '00001.0000000000'
+    assert p.source.staticValue == 1.0

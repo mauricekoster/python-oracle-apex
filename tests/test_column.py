@@ -274,7 +274,7 @@ def test_column_sorting(apex_parser):
 """)
     
     assert isinstance(c, Column)
-    assert c.sorting.defaultSequence == '1'
+    assert c.sorting.defaultSequence == 1
     assert c.sorting.direction == 'desc'
     assert c.sorting.sortable == False
 

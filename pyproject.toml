@@ -8,9 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "invoke>=3.0.3",
-    "jinja2>=3.1.6",
-    "parsimonious>=0.11.0",
+    "model-lang>=0.1.0",
     "pyyaml-pure>=0.1.0",
 ]
 

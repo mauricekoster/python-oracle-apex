@@ -1,70 +1,63 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class FacetLabel(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetLabel(ModelGroup):
 
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
 
     @property
     def showLabelForCurrentFacet(self):
-        return self.properties.get('showLabelForCurrentFacet', None)
+        return self.get('showLabelForCurrentFacet')
 
-class FacetLov(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+
+class FacetLov(ModelGroup):
 
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
 
-class FacetLayout(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetLayout(ModelGroup):
 
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
 
-class FacetListEntries(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetListEntries(ModelGroup):
 
     @property
     def computeCounts(self):
-        return self.properties.get('computeCounts', None)
+        return self.get('computeCounts')
 
     @property
     def maxDisplayedEntries(self):
-        return self.properties.get('maxDisplayedEntries', None)
+        return self.get('maxDisplayedEntries')
 
 
-class FacetSource(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class FacetSource(ModelGroup):
 
     @property
     def databaseColumn(self):
-        return self.properties.get('databaseColumn', None)
+        return self.get('databaseColumn')
 
     
-class Facet(ApexObject):
-    def __init__(self, component_id=None, initial_data={}):
-        super().__init__(component_id, initial_data)
+class Facet(ModelComponent):
+
+    # Properties
 
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
 
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
+    # Groups
+    
     @property
     def label(self) -> FacetLabel:
         return self.groups.get('label', None)

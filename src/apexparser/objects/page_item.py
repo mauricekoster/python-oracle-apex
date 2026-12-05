@@ -1,240 +1,233 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class PageItemLabel(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
-
+class PageItemLabel(ModelGroup):
     @property
     def label(self):
-        return self.properties.get('label', None) 
+        return self.get('label') 
     
     @property
     def alignment(self):
-        return self.properties.get('alignment', None) 
+        return self.get('alignment') 
 
-class PageItemSettings(ApexGroup):
+
+class PageItemSettings(ModelGroup):
     @property
     def trimSpaces(self):
-        return self.properties.get('trimSpaces', None)
+        return self.get('trimSpaces')
     
     @property
     def showControls(self):
-        return self.properties.get('showControls', None)
-
+        return self.get('showControls')
+    
     @property
     def valueProtected(self):
-        return self.properties.get('valueProtected', None)
+        return self.get('valueProtected')
     
     @property
     def minValue(self):
-        return self.properties.get('minValue', None)
+        return self.get('minValue')
     
     @property
     def maxValue(self):
-        return self.properties.get('maxValue', None)
+        return self.get('maxValue')
     
     @property
     def numberAlignment(self):
-        return self.properties.get('numberAlignment', None)
+        return self.get('numberAlignment')
     
     @property
     def virtualKeyboard(self):
-        return self.properties.get('virtualKeyboard', None)
+        return self.get('virtualKeyboard')
     
     @property
     def pageActionOnSelection(self):
-        return self.properties.get('pageActionOnSelection', None)
+        return self.get('pageActionOnSelection')
     
     @property
     def executeValidations(self):
-        return self.properties.get('executeValidations', None)
+        return self.get('executeValidations')
     
     
-class PageItemLayout(ApexGroup):
+class PageItemLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
     @property
     def region(self):
-        return self.properties.get('region', None)
+        return self.get('region')
 
     @property
     def slot(self):
-        return self.properties.get('slot', None)
+        return self.get('slot')
 
     @property
     def startNewRow(self):
-        return self.properties.get('startNewRow', None)
+        return self.get('startNewRow')
 
     @property
     def labelColumnSpan(self):
-        return self.properties.get('labelColumnSpan', None)
-    
-    
+        return self.get('labelColumnSpan')
     
 
-class PageItemSource(ApexGroup):    
+class PageItemSource(ModelGroup):    
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def databaseColumn(self):
-        return self.properties.get('databaseColumn', None)
+        return self.get('databaseColumn')
     
     @property
     def used(self):
-        return self.properties.get('used', None)
+        return self.get('used')
     
     @property
     def plsqlFunctionBody(self):
-        return self.properties.get('plsqlFunctionBody', None)
+        return self.get('plsqlFunctionBody')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
     
     @property
     def staticValue(self):
-        return self.properties.get('staticValue', None)
+        return self.get('staticValue')
     
 
-class PageItemAppearance(ApexGroup):
+class PageItemAppearance(ModelGroup):
     @property
     def template(self):
-        return self.properties.get('template', None)
+        return self.get('template')
 
     @property
     def templateOptions(self):
-        return self.properties.get('templateOptions', None)
+        return self.get_as_list('templateOptions')
 
     @property
     def height(self):
-        return self.properties.get('height', None)
+        return self.get('height')
 
     @property
     def formatMask(self):
-        return self.properties.get('formatMask', None)
+        return self.get('formatMask')
     
     @property
     def width(self):
-        return self.properties.get('width', None)
+        return self.get('width')
     
 
-class PageItemValidation(ApexGroup):
-    def __init__(self, initial_data={}):
-            super().__init__(initial_data)
+class PageItemValidation(ModelGroup):
+    pass
 
 
-class PageItemAdvanced(ApexGroup):
+class PageItemAdvanced(ModelGroup):
     @property
     def cssClasses(self):
-        return self.properties.get('cssClasses', None)
+        return self.get_as_list('cssClasses')
     
 
-class PageItemSessionState(ApexGroup):
-    def __init__(self, initial_data={}):
-            super().__init__(initial_data)
+class PageItemSessionState(ModelGroup):
+    pass
 
-class PageItemSecurity(ApexGroup):
-    def __init__(self, initial_data={}):
-            super().__init__(initial_data)
+class PageItemSecurity(ModelGroup):
+    pass
 
-class PageItemLov(ApexGroup):
+class PageItemLov(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     @property
     def lov(self):
-        return self.properties.get('lov', None)
+        return self.get('lov')
 
     @property
     def displayNullValue(self):
-        return self.properties.get('displayNullValue', None)
+        return self.get('displayNullValue')
 
     @property
     def nullDisplayValue(self):
-        return self.properties.get('nullDisplayValue', None)
+        return self.get('nullDisplayValue')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
     
     @property
     def displayExtraValues(self):
-        return self.properties.get('displayExtraValues', None)
-    
+        return self.get('displayExtraValues')
     
 
-class PageItemDefault(ApexGroup):
+class PageItemDefault(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     @property
     def staticValue(self):
-        return self.properties.get('staticValue', None)
+        return self.get('staticValue')
     
     @property
     def sqlQuerySingleValue(self):
-        return self.properties.get('sqlQuerySingleValue', None)
+        return self.get('sqlQuerySingleValue')
     
 
-class PageItemServerSideCondition(ApexGroup):
+class PageItemServerSideCondition(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
 
 
-class PageItemHelp(ApexGroup):
+class PageItemHelp(ModelGroup):
     @property
     def inlineHelpText(self):
-        return self.properties.get('inlineHelpText', None)
+        return self.get('inlineHelpText')
     
     @property
     def helpText(self):
-        return self.properties.get('helpText', None)
-    
-    
+        return self.get('helpText')
 
 
-class PageItem(ApexObject):
+class PageItem(ModelComponent):
+
+    # Properties
 
     @property
     def name(self):
-        return self.properties.get('name', self.component_id)
+        return self.get('name', self.component_id)
 
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
+    # Groups
 
     @property
     def layout(self) -> PageItemLayout:
-        return self.groups.get('layout', PageItemLayout())
+        return self.groups.get('layout', None)
 
     @property
     def label(self) -> PageItemLabel:
-        return self.groups.get('label', PageItemLabel())
+        return self.groups.get('label', None)
 
     @property
     def lov(self) -> PageItemLov:
-        return self.groups.get('lov', PageItemLov())
+        return self.groups.get('lov', None)
 
     @property
     def appearance(self) -> PageItemAppearance:
-        return self.groups.get('appearance', PageItemAppearance())
+        return self.groups.get('appearance', None)
     
     @property
     def default(self) -> PageItemDefault:
-        return self.groups.get('default', PageItemDefault())
+        return self.groups.get('default', None)
 
     @property
     def help(self) -> PageItemHelp:

@@ -3,7 +3,7 @@ from . import make_entry_b
 from .utils import make_properties, make_group
 
 def make_breadcrumb(data):
-    breadcrumb = Breadcrumb(data['id'])
+    breadcrumb = Breadcrumb('breadcrumb', data['id'])
 
     make_properties({
                         'name': 'name',
@@ -14,5 +14,5 @@ def make_breadcrumb(data):
     if 'entries' in data:
         for entry in data['entries']:
             e = make_entry_b(entry)
-            breadcrumb.add_child(e)
+            breadcrumb.add_child('entry', e)
     return breadcrumb

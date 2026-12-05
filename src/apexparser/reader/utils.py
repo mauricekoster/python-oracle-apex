@@ -1,6 +1,6 @@
-from apexparser.objects import *
+from ..objects import *
 
-def make_properties(mapper, data, section, object: ApexObject):
+def make_properties(mapper, data, section, object: ModelComponent):
     for field_src, field_dest in mapper.items():
         if field_src in data[section]:
             comment = data[section].get_comment(field_src)

@@ -25,131 +25,26 @@
 	// 	"exclude": ["**/temp/*.ts"],
 	// 	"description": "Insert test block"
 	// }
-	"Grammar Apex Object": {
-		"prefix": "apexobj",
-		"body": [
-			"${1:name}               = indent \"${2:keyword}\" (required_ws component_id)? ws \"(\" line_end $1_body_line* indent \")\" line_end",
-			"$1_body_line     = $1_direct_property_line",
-            "                       / $1_group_block",
-            "                       / $1_child_component",
-            "                       / blank_lines",
-			"",
-			"$1_direct_property_line     = indent $1_direct_property line_end ",
-			"$1_direct_property          = $0",
-			"",
-			"$1_group_block              = ",
-			"",
-			"$1_child_component          = ",
-			""
 
-		],
-		"include": ["**/*.peg"]
-
-	},
-	"Grammar Apex Group": {
-		"prefix": "apexgrp",
-		"body": [
-			"${1:name}                      = indent \"${2:keyword}\" ws \"{\" line_end $1_property_line* indent \"}\" line_end",
-			"$1_property_line        = indent $1_property line_end",
-			"$1_property             = $0"
-		],
-		"include": ["**/*.peg"]
-
-	},
-	"Visit Apex Object":{
-		"scope": "python",
-		"prefix": "apexobj",
-		"body": [
-			"from ..objects import *",
-			"from . import RuleNotImplemented",
-			"",
-			"",
-			"class $1Visitor:",
-			"    def visit_$2(self, node, visited_children):",
-			"        component_id = visited_children[2]",
-			"        body_parts = visited_children[6]",
-			"        if type(component_id) is list:",
-			"            component_id = component_id[0][1]",
-			"        else:",
-			"            component_id = None",
-			"",
-			"        obj = $1(component_id)",
-			"        for item in body_parts:",
-			"            if type(item) is tuple:",
-			"                if type(item[1]) is dict:",
-			"                    obj.add_group(item[0], item[1])",
-			"                elif isinstance(item[1], ApexGroup):",
-			"                    obj.add_group(item[0], item[1])",
-			"                else:",
-			"                    obj.add_property(item[0], item[1])",
-			"            elif isinstance(item, ApexObject):",
-            "                obj.add_child(item)",
-			"            elif item is None:",
-			"                continue",
-			"            else:",
-			"                name = f\"$1 '{item.component_id}'\" if isinstance(item, ApexObject) else item[1].text",
-			"                raise RuleNotImplemented(f\"unprocessed: {name}\")",
-			"        return obj",
-			"",
-			"    def visit_$2_body_line(self, node, visited_children):",
-			"        return visited_children[0]",
-			"",
-			"    def visit_$2_direct_property_line(self, node, visited_children):",
-			"        return visited_children[1]",
-			"",
-			"    def visit_$2_direct_property(self, node, visited_children):",
-			"        v = visited_children[0]",
-			"        title, _, _, value = v",
-			"        if type(value) is list:",
-            "            return (title.text, value[0].text)",
-            "        else:",
-            "            return (title.text, value)",
-			"",
-			"    def visit_$2_group_block(self, node, visited_children):",
-			"        return visited_children[0]",
-			"",
-			"    def visit_$2_child_component(self, node, visited_children):",
-            "        return visited_children[0]",
-			""
-		],
-		"include": ["**/visitor/*.py"]
-	},
-	"Visit Apex Group":{
-		"scope": "python",
-		"prefix": "apexgrp",
-		"body": [
-			"def visit_$1(self, node, visited_children):",
-			"    parts = visited_children[5]",
-			"    d = {}",
-			"    for item in parts:",
-            "        if type(item) is tuple:",
-            "            d[item[0]] = item[1]",
-            "        else: # pragma: no cover",
-            "            raise RuleNotImplemented()",
-            "    return ('$2', $3(d))",
-			"",
-			"def visit_$1_property_line(self, node, visited_children):",
-            "    return visited_children[1]",
-			"",
-			"def visit_$1_property(self, node, visited_children):",
-        	"    v = visited_children[0]",
-        	"    match v[0].text:",
-            "        #case '':",
-            "        #    return (v[0].text, v[3])",
-            "        #case '':",
-            "        #    return (v[0].text, v[3][0].text)",
-            "        case _: # pragma: no cover",
-            "            raise RuleNotImplemented(f\"rule: {node.expr_name}   text: '{node.text}'\")"
-		],
-		"include": ["**/visitor/*.py"]
-	},
 	"Apex Direct Property": {
 		"scope": "python",
 		"prefix": "prop",
 		"body": [
 			"@property",
     		"def $1(self):",
-        	"    return self.properties.get('$1', None)",
+        	"    return self.get('$1')",
+			"",
+			"$0"
+		],
+		"include": ["**/objects/*.py"]
+	},
+	"Apex Direct Property as List": {
+		"scope": "python",
+		"prefix": "proplist",
+		"body": [
+			"@property",
+    		"def $1(self):",
+        	"    return self.get_as_list('$1')",
 			"",
 			"$0"
 		],
@@ -164,6 +59,25 @@
 			"    return self.groups.get('$1', None)",
 			"",
 			"$0"
+		],
+		"include": ["**/objects/*.py"]
+	},
+	"Apex New Component": {
+		"scope": "python",
+		"prefix": "comp",
+		"body": [
+			"from . import ModelGroup, ModelComponent",
+			"",
+			"class $1(ModelComponent):",
+			"     # Properties",
+			"     $0...",
+			"",
+			"     # Groups",
+			"     ...",
+			"",
+			"     # Children",
+			"     ...",
+			""
 		],
 		"include": ["**/objects/*.py"]
 	}

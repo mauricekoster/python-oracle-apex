@@ -1,69 +1,68 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class FilterLabel(ApexGroup):
+class FilterLabel(ModelGroup):
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
     
 
-class FilterLov(ApexGroup):
+class FilterLov(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
-    
+        return self.get('sqlQuery')
     
 
-class FilterLayout(ApexGroup):
+class FilterLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
 
-class FilterSuggestions(ApexGroup):
+class FilterSuggestions(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def staticValues(self):
-        return self.properties.get('staticValues', None)
+        return self.get('staticValues')
     
     @property
     def sqlQuery(self):
-        return self.properties.get('sqlQuery', None)
+        return self.get('sqlQuery')
     
     @property
     def showLabel(self):
-        return self.properties.get('showLabel', None)
+        return self.get('showLabel')
 
 
-class FilterSource(ApexGroup):
+class FilterSource(ModelGroup):
     @property
     def databaseColumn(self):
-        return self.properties.get('databaseColumn', None)
+        return self.get('databaseColumn')
     
     @property
     def dbColumns(self):
-        return self.properties.get('dbColumns', None)
+        return self.get('dbColumns')
     
     @property
     def dataType(self):
-        return self.properties.get('dataType', None)
+        return self.get('dataType')
     
 
-class Filter(ApexObject):
+class Filter(ModelComponent):
     # Properties
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
     
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     # Groups
 

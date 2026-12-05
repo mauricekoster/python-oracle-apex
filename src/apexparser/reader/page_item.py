@@ -1,4 +1,4 @@
-from apexparser.objects import *
+from ..objects import *
 from .utils import make_group, make_properties
 
 
@@ -35,7 +35,7 @@ def make_page_item_appearance(data):
 
 
 def make_page_item(page_item):
-    p = PageItem(page_item['id'])
+    p = PageItem('pageItem', page_item['id'])
     make_properties({
                 'name': 'name',
                 'type': 'type'

@@ -1,106 +1,105 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class ButtonLayout(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
-
+class ButtonLayout(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
 
     @property
     def region(self):
-        return self.properties.get('region', None)
+        return self.get('region')
 
 
-class ButtonAppearance(ApexGroup):
-    def __init__(self, initial_data={}):
-        super().__init__(initial_data)
+class ButtonAppearance(ModelGroup):
+    pass
 
-class ButtonBehavior(ApexGroup):
+
+class ButtonBehavior(ModelGroup):
     @property
     def target(self):
-        return self.properties.get('target', None)
+        return self.get('target')
 
     @property
     def action(self):
-        return self.properties.get('action', None)
+        return self.get('action')
     
     @property
     def warnOnUnsavedChanges(self):
-        return self.properties.get('warnOnUnsavedChanges', None)
+        return self.get('warnOnUnsavedChanges')
     
     @property
     def databaseAction(self):
-        return self.properties.get('databaseAction', None)
+        return self.get('databaseAction')
     
     @property
     def targetUrl(self):
-        return self.properties.get('targetUrl', None)
+        return self.get('targetUrl')
     
     @property
     def executeValidations(self):
-        return self.properties.get('executeValidations', None)
+        return self.get('executeValidations')
 
     @property
     def requiresConfirmation(self):
-        return self.properties.get('requiresConfirmation', None)
+        return self.get('requiresConfirmation')
     
     
-    
-class ButtonServerSideCondition(ApexGroup):
+class ButtonServerSideCondition(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     @property
     def item(self):
-        return self.properties.get('item', None)
+        return self.get('item')
     
 
-class ButtonConfirmation(ApexGroup):
+class ButtonConfirmation(ModelGroup):
     @property
     def message(self):
-        return self.properties.get('message', None)
+        return self.get('message')
     
     @property
     def style(self):
-        return self.properties.get('style', None)
+        return self.get('style')
 
 
-class ButtonSecurity(ApexGroup):
+class ButtonSecurity(ModelGroup):
     @property
     def authorizationScheme(self):
-        return self.properties.get('authorizationScheme', None)
+        return self.get('authorizationScheme')
     
 
-class ButtonAdvanced(ApexGroup):
+class ButtonAdvanced(ModelGroup):
     pass
+
     
-class Button(ApexObject):
-    def __init__(self, component_id=None, initial_data={}):
-        super().__init__(component_id, initial_data)
+class Button(ModelComponent):
+
+    # Properties
 
     @property
-    def button_name(self):
-        return self.properties.get('buttonName', None)
+    def buttonName(self):
+        return self.get('buttonName')
 
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
+
+    # Groups
 
     @property
     def appearance(self) -> ButtonAppearance:
-        return self.groups.get('appearance', ButtonAppearance())
+        return self.groups.get('appearance', None)
 
     @property
     def layout(self) -> ButtonLayout:
-        return self.groups.get('layout', ButtonLayout())
+        return self.groups.get('layout', None)
 
     @property
     def behavior(self) -> ButtonBehavior:
-        return self.groups.get('behavior', ButtonBehavior())
+        return self.groups.get('behavior', None)
 
     @property
     def serverSideCondition(self) -> ButtonServerSideCondition:

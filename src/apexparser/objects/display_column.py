@@ -1,33 +1,34 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class DisplayColumnIdentification(ApexGroup):
+class DisplayColumnIdentification(ModelGroup):
     @property
     def column(self):
-        return self.properties.get('column', None)
+        return self.get('column')
 
-class DisplayColumnLayout(ApexGroup):
+
+class DisplayColumnLayout(ModelGroup):
     @property
     def show(self):
-        return self.properties.get('show', None)
+        return self.get('show')
     
     @property
     def frozen(self):
-        return self.properties.get('frozen', None)
+        return self.get('frozen')
     
     @property
     def width(self):
-        return self.properties.get('width', None)
+        return self.get('width')
     
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
 
-class DisplayColumn(ApexObject):
+class DisplayColumn(ModelComponent):
     # Properties
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
     # Groups
     

@@ -1,53 +1,52 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
-class SeriesExecution(ApexGroup):
+class SeriesExecution(ModelGroup):
     @property
     def sequence(self):
-        return self.properties.get('sequence', None)
+        return self.get('sequence')
     
 
-class SeriesSource(ApexGroup):
+class SeriesSource(ModelGroup):
     @property
     def location(self):
-        return self.properties.get('location', None)
-    
+        return self.get('location')
     
 
-class SeriesColumnMapping(ApexGroup):
+class SeriesColumnMapping(ModelGroup):
     @property
     def label(self):
-        return self.properties.get('label', None)
+        return self.get('label')
     
     @property
     def value(self):
-        return self.properties.get('value', None)
+        return self.get('value')
     
 
-class SeriesLine(ApexGroup):
+class SeriesLine(ModelGroup):
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
 
     @property
     def width(self):
-        return self.properties.get('width', None)
+        return self.get('width')
     
     @property
     def style(self):
-        return self.properties.get('style', None)
+        return self.get('style')
     
 
-class Series(ApexObject):
+class Series(ModelComponent):
 
     # Properties
 
     @property
     def name(self):
-        return self.properties.get('name', None)
+        return self.get('name')
     
     @property
     def type(self):
-        return self.properties.get('type', None)
+        return self.get('type')
     
     # Groups
 

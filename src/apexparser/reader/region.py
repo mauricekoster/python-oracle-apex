@@ -1,4 +1,4 @@
-from apexparser.objects import *
+from ..objects import *
 from .utils import make_group, make_properties
 from . import make_column
 
@@ -31,7 +31,7 @@ def make_region_appearance(data):
 
 
 def make_region(region) -> Region:
-    r = Region(str(region['id']))
+    r = Region('region', str(region['id']))
     make_properties({
                     'name': 'name',
                     'title': 'title',

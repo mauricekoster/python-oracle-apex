@@ -1,13 +1,13 @@
-from . import ApexGroup, ApexObject
+from . import ModelGroup, ModelComponent
 
 
-class EntryBExecution(ApexGroup):
+class EntryExecution(ModelGroup):
     pass
 
-class EntryBLink(ApexGroup):
+class EntryLink(ModelGroup):
     pass
 
-class EntryB(ApexObject):
+class Entry(ModelComponent):
     @property
     def name(self):
         return self.properties.get('name', "<NONAME>")

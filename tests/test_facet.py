@@ -72,7 +72,7 @@ def test_facet_list_entries(apex_parser):
 """)
 
     assert isinstance(f, Facet)
-    assert f.list_entries.maxDisplayedEntries == 7
+    assert f.listEntries.maxDisplayedEntries == 7
 
 
 def test_facet_source(apex_parser):

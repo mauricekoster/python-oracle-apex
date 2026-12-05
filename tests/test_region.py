@@ -161,7 +161,7 @@ def test_region_component_appearance(apex_parser):
 
     assert r.componentAppearance.display == 'text'
     assert r.componentAppearance.layout == 'float'
-    assert r.componentAppearance.gridColumns == '5'
+    assert r.componentAppearance.gridColumns == 5
     assert r.componentAppearance.listTemplate == '@/test'
     assert r.componentAppearance.breadcrumbTemplate == '@/breadcrumb'
     assert r.componentAppearance.cssClasses == ['warning']
@@ -300,7 +300,7 @@ def test_region_legend(apex_parser):
     assert r.legend.hideAndShowBehavior == 'none'
     assert r.legend.fontFamily == 'times'
     assert r.legend.fontStyle == 'normal'
-    assert r.legend.fontSize == '22'
+    assert r.legend.fontSize == 22
     assert r.legend.fontColor == 'blue'
 
 

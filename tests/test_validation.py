@@ -17,7 +17,6 @@ def test_validation_properties(apex_parser):
 """)
 
     assert isinstance(v, Validation)
-    assert v.variant == 'validation'
     assert v.name == 'P7_STORE_ADDRESS Not Null'
 
 def test_validation_execution(apex_parser):
