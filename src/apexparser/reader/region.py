@@ -51,5 +51,5 @@ def make_region(region) -> Region:
     if 'columns' in region:
         for col in region['columns']:
             c = make_column(col)
-            r.add_child(c)
+            r.add_child('column', c)
     return r

@@ -196,7 +196,10 @@ class PageItemHelp(ModelGroup):
 
 
 class PageItem(ModelComponent):
-
+    def __str__(self):
+        return f"PageItem({self.name}:{self.type})"
+    def __repr__(self):
+        return f"PageItem<{self.name}:{self.type}>"
     # Properties
 
     @property

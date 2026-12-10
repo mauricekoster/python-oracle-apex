@@ -16,7 +16,7 @@ def make_entry_link(data):
     return EntryLink(d)
 
 
-def make_entry_b(data):
+def make_entry(data):
     e = Entry('entry', data['id'])
 
     make_properties({

@@ -1,4 +1,4 @@
-from .entry import make_entry_b
+from .entry import make_entry
 from .column import make_column
 from .breadcrumb import make_breadcrumb
 from .button import make_button
@@ -9,7 +9,7 @@ from .parse import parse_page_file, parse_breadcrumb_file
 
 __all__ = [
     "make_breadcrumb",
-    "make_entry_b",
+    "make_entry",
     "make_button",
     "make_column",
     "parse_breadcrumb_file",

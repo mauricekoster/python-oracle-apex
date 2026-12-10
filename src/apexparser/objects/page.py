@@ -15,14 +15,8 @@ class PageAppearance(ModelGroup):
 
     @property
     def templateOptions(self):
-        retval = self.properties.get('templateOptions', None)
-        if retval:
-            if type(retval) is list:
-                return retval
-            else:
-                return [retval]
-        return None
-
+        retval = self.get_as_list('templateOptions')
+        
     @property
     def cssClasses(self):
         return self.properties.get('cssClasses', None)

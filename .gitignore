@@ -70,3 +70,5 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+.vscode/
+!.vscode/apex.code-snippets

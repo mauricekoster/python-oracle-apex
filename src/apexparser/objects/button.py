@@ -76,7 +76,10 @@ class ButtonAdvanced(ModelGroup):
 
     
 class Button(ModelComponent):
-
+    def __str__(self):
+        return f"Button({self.label or self.buttonName})"
+    def __repr__(self):
+        return f"Button<{self.label or self.buttonName}>"
     # Properties
 
     @property

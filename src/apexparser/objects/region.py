@@ -477,6 +477,9 @@ class RegionConfig(ModelGroup):
     
 
 class Region(ModelComponent):
+    def __repr__(self):
+        return f"Region<{self.name}:{self.type}:{self.appearance.template}>"
+    
     # direct
 
     @property
